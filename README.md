@@ -46,6 +46,11 @@ tail mixed over the start of the next pass, so the join is seamless. The
 music fades out while a preview video plays its sound, and stops while a game
 runs. M (or the left bumper) turns it on and off, - and = set its volume.
 
+## Sound effects
+
+Changing games plays a short built-in 8-bit chirp. A `sounds\move.wav` next to
+the program replaces it.
+
 ## Controls
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to

@@ -80,6 +80,8 @@ type Shell struct {
 	rows    []listRow
 	set     Settings
 	music   *music
+	moveSfx *audio.Player
+	lastSel int
 }
 
 // listRow is a section header (game < 0) or a game, at y in list space.
@@ -102,6 +104,7 @@ func New() *Shell {
 	ctx := audio.NewContext(SampleRate)
 	s := &Shell{ctx: ctx, pixel: pix, sans: sans, prev: newPreview(ctx), set: LoadSettings()}
 	s.music = startMusic(ctx)
+	s.moveSfx = moveSound(ctx)
 	s.scanROMs()
 	y := 0.0
 	sec := Section(-1)
@@ -217,6 +220,11 @@ func (s *Shell) Update() error {
 		s.launch(false)
 	} else if in.original {
 		s.launch(true)
+	}
+	if s.sel != s.lastSel {
+		s.lastSel = s.sel
+		s.moveSfx.Rewind()
+		s.moveSfx.Play()
 	}
 	if s.running == nil {
 		s.prev.sel(s.sel)
@@ -469,7 +477,7 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 // Select picks a game in the menu.
 func (s *Shell) Select(i int) {
 	if i >= 0 && i < len(Games) {
-		s.sel = i
+		s.sel, s.lastSel = i, i
 	}
 }
 
