@@ -98,7 +98,8 @@ func New() *Shell {
 	if err != nil {
 		log.Fatal(err)
 	}
-	s := &Shell{ctx: audio.NewContext(SampleRate), pixel: pix, sans: sans, prev: newPreview(), set: LoadSettings()}
+	ctx := audio.NewContext(SampleRate)
+	s := &Shell{ctx: ctx, pixel: pix, sans: sans, prev: newPreview(ctx), set: LoadSettings()}
 	s.scanROMs()
 	y := 0.0
 	sec := Section(-1)

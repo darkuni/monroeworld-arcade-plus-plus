@@ -27,11 +27,14 @@ Each game's preview comes from `media\<rom set>\` next to the program, e.g.
 
 - `snap.png` (or `.jpg`) - the still, shown straight away
 - `snap.mpg` - an MPEG-1 video that replaces the still once the game has been
-  selected for about a second, looping, silent
+  selected for 3 seconds, looping, with its sound (MP2, 48 kHz stereo) if it
+  has any
 
 Make the video from any capture with ffmpeg:
 
-    ffmpeg -i capture.mp4 -t 30 -vf scale=640:-2 -c:v mpeg1video -q:v 4 -an snap.mpg
+    ffmpeg -i capture.mp4 -vf scale=768:480 -c:v mpeg1video -q:v 3 -c:a mp2 -ar 48000 -ac 2 -b:a 192k -f mpeg snap.mpg
+
+(`-an` in place of the `-c:a ...` options makes a silent one.)
 
 ## Controls
 

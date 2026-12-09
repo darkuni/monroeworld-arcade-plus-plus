@@ -8,14 +8,16 @@ import (
 	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/audio"
 )
 
 // videoDelay is how long a game must stay selected before its video starts,
 // so scrolling through the list stays smooth.
-const videoDelay = 900 * time.Millisecond
+const videoDelay = 3 * time.Second
 
 // preview owns the still and video for the selected game.
 type preview struct {
+	ctx     *audio.Context
 	stills  map[int]*ebiten.Image // nil entry: looked, none there
 	game    int
 	since   time.Time
@@ -23,8 +25,8 @@ type preview struct {
 	noVideo map[int]bool
 }
 
-func newPreview() *preview {
-	return &preview{stills: map[int]*ebiten.Image{}, noVideo: map[int]bool{}, game: -1}
+func newPreview(ctx *audio.Context) *preview {
+	return &preview{ctx: ctx, stills: map[int]*ebiten.Image{}, noVideo: map[int]bool{}, game: -1}
 }
 
 // sel tells the preview which game is selected.
@@ -71,7 +73,7 @@ func (p *preview) update() {
 			p.noVideo[p.game] = true
 			return
 		}
-		c, err := openClip(path)
+		c, err := openClip(path, p.ctx)
 		if err != nil {
 			p.noVideo[p.game] = true
 			return
