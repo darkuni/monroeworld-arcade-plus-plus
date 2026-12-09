@@ -16,6 +16,8 @@ github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209150454-0539fe88ad51 h1:f
 github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209150454-0539fe88ad51/go.mod h1:IEiWDlfHXD+qiD39EJ/PmS0unnQfYEaaa/PNkGJWNZg=
 github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209154449-c6489701389f h1:i8pybf0li+/fz3ibREJSaharF6kSBaU9sHgyACZwFow=
 github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209154449-c6489701389f/go.mod h1:IEiWDlfHXD+qiD39EJ/PmS0unnQfYEaaa/PNkGJWNZg=
+github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209191026-b584d0c70a78 h1:99u13uzbO9gTfwPFn8Y6kpdyEIe/MsSd78AgV9i4/1s=
+github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209191026-b584d0c70a78/go.mod h1:IEiWDlfHXD+qiD39EJ/PmS0unnQfYEaaa/PNkGJWNZg=
 github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209050149-9b2cbdd53501 h1:PqyoS+dyODWy2VoymySsYpywfdX1sTX5w7h9F5WlqPg=
 github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209050149-9b2cbdd53501/go.mod h1:XxkPjY14hvpCwrSa6puneJduKZ4NxuOSoVfyTPHDjQs=
 github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209150253-d02ef6cf06b0 h1:mHz0qdF0cJKq0KMC6JGnne0KYaoSKjVYJPTX9qeiV8M=
