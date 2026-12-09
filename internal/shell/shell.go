@@ -71,7 +71,9 @@ type Shell struct {
 	msg     string
 	msgT    int
 	frames  int
-	roms    []string // found ROM path per game, "" if missing
+	roms    [][]string // ROM sets found per game, nil if none
+	errMsg  string     // why the selected game wouldn't start
+	errGame int
 	prev    *preview
 	scroll  float64 // list scroll, px
 	rows    []listRow
@@ -111,9 +113,13 @@ func New() *Shell {
 }
 
 func (s *Shell) scanROMs() {
-	s.roms = make([]string, len(Games))
+	s.roms = make([][]string, len(Games))
 	for i, g := range Games {
-		s.roms[i] = FindROM(g.ROMZip)
+		for _, z := range g.ROMSets() {
+			if p := FindROM(z); p != "" {
+				s.roms[i] = append(s.roms[i], p)
+			}
+		}
 	}
 }
 
@@ -221,18 +227,20 @@ func (s *Shell) launch(classic bool) {
 		s.say(g.Name + " IS COMING SOON")
 		return
 	}
-	if s.roms[s.sel] == "" {
+	if len(s.roms[s.sel]) == 0 {
 		s.scanROMs()
-		if s.roms[s.sel] == "" {
+		if len(s.roms[s.sel]) == 0 {
 			s.say("PUT " + strings.ToUpper(g.ROMZip) + " IN THE ROMS FOLDER")
 			return
 		}
 	}
 	m, err := g.New(s.roms[s.sel], s.ctx, classic)
 	if err != nil {
-		s.say(strings.ToUpper(fmt.Sprint(err)))
+		s.errMsg, s.errGame = fmt.Sprint(err), s.sel
+		s.say("COULDN'T START " + g.Name)
 		return
 	}
+	s.errMsg = ""
 	s.prev.stop()
 	s.running = m
 }
@@ -344,7 +352,11 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 	vector.StrokeRect(dst, mainX+0.5, bezelY+0.5, mainW-1, bezelH-1, 1, colLine, false)
 	sx, sy, sw, sh := float64(mainX+10), float64(bezelY+10), float64(mainW-20), float64(bezelH-20)
 	rect(dst, sx, sy, sw, sh, colScreen)
-	if im := s.prev.image(s.sel); im != nil {
+	if s.errMsg != "" && s.errGame == s.sel {
+		for i, line := range strings.Split(s.errMsg, "\n") {
+			s.text(dst, s.sans, line, sx+24, sy+20+float64(i)*22, 16, colRed, text.AlignStart)
+		}
+	} else if im := s.prev.image(s.sel); im != nil {
 		fw, fh := float64(im.Bounds().Dx()), float64(im.Bounds().Dy())
 		k := min(sw/fw, sh/fh)
 		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
@@ -374,7 +386,7 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 	switch {
 	case g.New == nil:
 		status, sc = "COMING SOON", colDim
-	case s.roms[s.sel] == "":
+	case len(s.roms[s.sel]) == 0:
 		status, sc = "NEEDS "+strings.ToUpper(g.ROMZip), colRed
 	default:
 		status, sc = "INSERT COIN", colGreen
@@ -391,3 +403,6 @@ func (s *Shell) Select(i int) {
 		s.sel = i
 	}
 }
+
+// Play starts the selected game, as the play button does.
+func (s *Shell) Play() { s.launch(false) }

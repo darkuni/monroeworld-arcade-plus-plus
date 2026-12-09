@@ -6,7 +6,10 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/audio"
 
+	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
+	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
 	timepilot "github.com/darkuni/time-pilot-arcade-landscape-recomp/cabinet"
+	zookeeper "github.com/darkuni/zookeeper-arcade-landscape/cabinet"
 )
 
 // Machine is a running game. Update returns ebiten.Termination when the
@@ -41,12 +44,16 @@ type Entry struct {
 	Controls string
 	Display  string
 	Plus     string
-	ROMZip   string
+	ROMZip   string   // the main set: named in messages, and media\<set>\
+	ROMAlt   []string // other sets the game can also use or merge in
 	Section  Section
-	// New starts the game (classic: the original picture, no extras); nil
-	// until the port is wired into Arcade++.
-	New func(romPath string, ctx *audio.Context, classic bool) (Machine, error)
+	// New starts the game from the sets found (classic: the original
+	// picture, no extras); nil until the port is wired into Arcade++.
+	New func(roms []string, ctx *audio.Context, classic bool) (Machine, error)
 }
+
+// ROMSets is every set name the game can use, main one first.
+func (e Entry) ROMSets() []string { return append([]string{e.ROMZip}, e.ROMAlt...) }
 
 // MediaName is the folder under media\ that holds the game's still and video:
 // the ROM set's name, e.g. media\timeplt.
@@ -57,18 +64,27 @@ var Games = []Entry{
 	{Name: "TIME PILOT+", Year: "1982", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Side-panel stats, records, DIP switches",
 		ROMZip: "timeplt.zip", Section: Raster,
-		New: func(rom string, ctx *audio.Context, classic bool) (Machine, error) {
-			return timepilot.New(timepilot.Options{ROMPath: rom, Audio: ctx, Embedded: true, Classic: classic})
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return timepilot.New(timepilot.Options{ROMPath: roms[0], Audio: ctx, Embedded: true, Classic: classic})
 		}},
 	{Name: "BURGER TIME+", Year: "1982", Maker: "Data East", Genre: "Platform", Players: "1-2 alternating",
 		Controls: "4-way joystick, pepper", Display: "Raster, widescreen", Plus: "Enemy tally, burger progress, best drop",
-		ROMZip: "btime.zip", Section: Raster},
+		ROMZip: "btime.zip", ROMAlt: []string{"btimem.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return burgertime.New(burgertime.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
 	{Name: "ZOO KEEPER+", Year: "1982", Maker: "Taito", Genre: "Action", Players: "1-2 alternating",
 		Controls: "Joystick, jump button", Display: "Raster, widescreen", Plus: "Animals captured, best jump",
-		ROMZip: "zookeep.zip", Section: Raster},
+		ROMZip: "zookeep.zip", ROMAlt: []string{"zookeeper.zip", "zookeep2.zip", "zookeep3.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return zookeeper.New(zookeeper.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
 	{Name: "MR. DO!+", Year: "1982", Maker: "Universal", Genre: "Maze", Players: "1-2 alternating",
 		Controls: "4-way joystick, 1 button", Display: "Raster, widescreen", Plus: "On-screen DIP switches, both secrets",
-		ROMZip: "mrdo.zip", Section: Raster},
+		ROMZip: "mrdo.zip", ROMAlt: []string{"mrdobl.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return mrdo.New(mrdo.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", Section: Raster},

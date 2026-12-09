@@ -16,7 +16,7 @@ switch back to the original.
 ## ROMs
 
 No manufacturer data is included. Put your own MAME ROM zips in a `roms`
-folder next to the program: `timeplt.zip`, `btime.zip` (and `btimem.zip`),
+folder next to the program: `timeplt.zip`, `btime.zip` and/or `btimem.zip`,
 `zookeep.zip`, `mrdo.zip`, `gyruss.zip`, `startrek.zip`, `starwars.zip`.
 Press F5 in the menu to rescan.
 

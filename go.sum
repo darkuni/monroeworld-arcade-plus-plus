@@ -1,5 +1,11 @@
+github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209025800-fe780becbfa1 h1:/kbIbme+PFwqZgtCwRO26WgQJ/lDvLPf+aO4x4llT1w=
+github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209025800-fe780becbfa1/go.mod h1:BOZfv4TK44UWhfD74/P3vp0FquvrldQQEVrdPcVeMRs=
+github.com/darkuni/mrdo-arcade v1.0.3-0.20261209025934-d3e82054f988 h1:mS/nhQrnH4LQ9zHe+4tZqVwWDZjnLy3jX6SCIV0vT+Y=
+github.com/darkuni/mrdo-arcade v1.0.3-0.20261209025934-d3e82054f988/go.mod h1:TLDqEvm95zXdohDwteitg/XCv/roVyppZpfdIP69qec=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209020244-24ddb68bf847 h1:mVO2qQGjYoxLHyioyPl4EWQ/RsmtwPlnPxfc79TKKRg=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209020244-24ddb68bf847/go.mod h1:2onU5eQZSQDZkhPPj+m2GyIutcK1f9ij0sYsQnaJ8Yk=
+github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209025851-0a3e758a3b4c h1:KYTs7bA5r4fCv6TZaf13qPan5qlBbaN+KTwwEkCnJ+o=
+github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209025851-0a3e758a3b4c/go.mod h1:13qgWN4Au9/GRYbExnwYXPx2nv3bKTNUA/ubRSwUQjw=
 github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 h1:Gk1XUEttOk0/hb6Tq3WkmutWa0ZLhNn/6fc6XZpM7tM=
 github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325/go.mod h1:ulhSQcbPioQrallSuIzF8l1NKQoD7xmMZc5NxzibUMY=
 github.com/ebitengine/hideconsole v1.0.0 h1:5J4U0kXF+pv/DhiXt5/lTz0eO5ogJ1iXb8Yj1yReDqE=

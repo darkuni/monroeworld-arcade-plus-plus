@@ -1,5 +1,5 @@
 // menushot saves PNGs of the Arcade++ menu, for checking the layout without
-// a window to look at: menushot out.png [game index] [frames]
+// a window to look at: menushot out.png [game index] [frames] [play]
 package main
 
 import (
@@ -61,6 +61,9 @@ func main() {
 	}
 	s := shell.New()
 	s.Select(sel)
+	if len(os.Args) > 4 && os.Args[4] == "play" {
+		s.Play()
+	}
 	ebiten.SetWindowSize(shell.W, shell.H)
 	if err := ebiten.RunGame(&shot{s: s, at: at, out: out}); err != nil {
 		log.Fatal(err)
