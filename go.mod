@@ -14,15 +14,15 @@ replace golang.org/x/text => github.com/golang/text v0.18.0
 require github.com/hajimehoshi/ebiten/v2 v2.8.8
 
 require (
-	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209032229-a5f91ef00660
-	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7
-	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261209204628-ff4e186f858f
-	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326
-	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209204627-31fd3784867d
-	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261209204627-875a03fb8590
-	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261209204628-4df0e4aa7b02
+	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209222205-f736d8588e20
+	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209222205-ae5c3d3b9e7e
+	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261209222204-904e86797316
+	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209222204-d36c00a18518
+	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209222204-ca91ecb33663
+	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261209222204-cdf29a5b3a02
+	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261209222204-bbcbfddb5618
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
-	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209034705-abc8f8acdb14
+	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209222204-776ce6ac816e
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209032231-fd89d64a9740
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )
@@ -34,7 +34,7 @@ require (
 )
 
 require (
-	github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209032227-45222294a1eb
+	github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209222204-e65f95485157
 	github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 // indirect
 	github.com/ebitengine/hideconsole v1.0.0 // indirect
 	github.com/ebitengine/oto/v3 v3.3.3 // indirect

@@ -39,8 +39,30 @@ func (s *Shell) drawAchievements(dst *ebiten.Image) {
 	}
 
 	clip := dst.SubImage(image.Rect(int(x0)+1, int(top), int(x0+w)-1, achBot-1)).(*ebiten.Image)
+	// long sets: one line per achievement, and a slow scroll when even
+	// that doesn't fit (it pauses at both ends)
+	rowH, compact := 44.0, false
+	room := float64(achBot) - top
+	if float64(len(v.list))*rowH > room {
+		rowH, compact = 26, true
+	}
 	y := top
-	const rowH = 44.0
+	if over := float64(len(v.list))*rowH - room; over > 0 {
+		const pause, speed = 180, 0.5
+		span := int(over/speed) + pause
+		t := (s.frames - s.achT0) % (2 * span)
+		pos := 0.0
+		switch {
+		case t < pause:
+		case t < span:
+			pos = float64(t-pause) * speed
+		case t < span+pause:
+			pos = over
+		default:
+			pos = over - float64(t-span-pause)*speed
+		}
+		y -= max(0, min(over, pos))
+	}
 	locked := color.RGBA{0x6c, 0x6c, 0x74, 0xff}
 	for _, d := range v.list {
 		_, got := v.got[d.ID]
@@ -49,7 +71,11 @@ func (s *Shell) drawAchievements(dst *ebiten.Image) {
 			tc, dc, pc = locked, color.RGBA{0x55, 0x55, 0x5c, 0xff}, locked
 		}
 		// badge: a filled diamond when earned, an outline when not
-		cx, cy := float32(x0+26), float32(y+15)
+		cy := float32(y + 15)
+		if compact {
+			cy = float32(y + 11)
+		}
+		cx := float32(x0 + 26)
 		var p vector.Path
 		p.MoveTo(cx, cy-8)
 		p.LineTo(cx+8, cy)
@@ -71,7 +97,9 @@ func (s *Shell) drawAchievements(dst *ebiten.Image) {
 		}
 		s.text(clip, s.sans, s.fit(d.Title, 15, w-88), x0+44, y, 15, tc, text.AlignStart)
 		s.text(clip, s.sans, fmt.Sprint(d.Points), x0+w-16, y+1, 14, pc, text.AlignEnd)
-		s.text(clip, s.sans, s.fit(d.Desc, 12, w-60), x0+44, y+19, 12, dc, text.AlignStart)
+		if !compact {
+			s.text(clip, s.sans, s.fit(d.Desc, 12, w-60), x0+44, y+19, 12, dc, text.AlignStart)
+		}
 		y += rowH
 	}
 }

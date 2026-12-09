@@ -77,13 +77,15 @@ var Games = []Entry{
 		ROMZip: "timeplt.zip", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return timepilot.New(timepilot.Options{ROMPath: roms[0], Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: timepilot.AchievementGame, Achievements: func() []Achievement { return achDefs(timepilot.Achievements()) }},
 	{Name: "BURGER TIME+", Year: "1982", Maker: "Data East", Genre: "Platform", Players: "1-2 alternating",
 		Controls: "4-way joystick, pepper", Display: "Raster, widescreen", Plus: "Enemy tally, burger progress, best drop",
 		ROMZip: "btime.zip", ROMAlt: []string{"btimem.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return burgertime.New(burgertime.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: burgertime.AchievementGame, Achievements: func() []Achievement { return achDefs(burgertime.Achievements()) }},
 	{Name: "ZOO KEEPER+", Year: "1982", Maker: "Taito", Genre: "Action", Players: "1-2 alternating",
 		Controls: "Joystick, jump button", Display: "Raster, widescreen", Plus: "Animals captured, best jump",
 		ROMZip: "zookeep.zip", ROMAlt: []string{"zookeeper.zip", "zookeep2.zip", "zookeep3.zip"}, Section: Raster,
@@ -95,13 +97,15 @@ var Games = []Entry{
 		ROMZip: "mrdo.zip", ROMAlt: []string{"mrdobl.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return mrdo.New(mrdo.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: mrdo.AchievementGame, Achievements: func() []Achievement { return achDefs(mrdo.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return gyruss.New(gyruss.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: gyruss.AchievementGame, Achievements: func() []Achievement { return achDefs(gyruss.Achievements()) }},
 	{Name: "PHOENIX+", Year: "1980", Maker: "Amstar / Centuri", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "2-way joystick, fire, shield", Display: "Raster, widescreen", Plus: "Component-level sound board, stats",
 		ROMZip: "phoenix.zip", Section: Raster,
@@ -141,5 +145,6 @@ var Games = []Entry{
 		ROMZip: "starwars.zip", Section: Vector,
 		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
 			return starwars.New(starwars.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
-		}},
+		},
+		AchGame: starwars.AchievementGame, Achievements: func() []Achievement { return achDefs(starwars.Achievements()) }},
 }

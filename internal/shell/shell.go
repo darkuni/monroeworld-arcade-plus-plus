@@ -88,6 +88,7 @@ type Shell struct {
 	lastSel int
 	opts    *options // the Options page, while open
 	ach     achFile  // achievement progress, re-read now and then
+	achT0   int      // frame the shown game was picked (the list's scroll starts there)
 }
 
 // listRow is a section header (game < 0) or a game, at y in list space.
@@ -248,6 +249,7 @@ func (s *Shell) Update() error {
 	}
 	if s.sel != s.lastSel {
 		s.lastSel = s.sel
+		s.achT0 = s.frames
 		s.moveSfx.Rewind()
 		s.moveSfx.Play()
 	}
