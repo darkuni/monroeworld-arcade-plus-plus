@@ -13,6 +13,8 @@ replace golang.org/x/text => github.com/golang/text v0.18.0
 
 require github.com/hajimehoshi/ebiten/v2 v2.8.8
 
+require github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
+
 require (
 	github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209020244-24ddb68bf847
 	github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 // indirect

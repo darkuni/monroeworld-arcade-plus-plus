@@ -5,8 +5,10 @@ package shell
 import (
 	"bytes"
 	"fmt"
+	"image"
 	"image/color"
 	"log"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/audio"
@@ -26,14 +28,36 @@ const (
 const SampleRate = 48000
 
 var (
-	colBG     = color.RGBA{10, 8, 20, 255}
-	colPanel  = color.RGBA{24, 20, 44, 255}
-	colSel    = color.RGBA{255, 196, 0, 255}
-	colText   = color.RGBA{230, 230, 240, 255}
-	colDim    = color.RGBA{110, 106, 140, 255}
-	colRed    = color.RGBA{255, 70, 90, 255}
-	colGreen  = color.RGBA{90, 230, 120, 255}
-	colAccent = color.RGBA{80, 170, 255, 255}
+	colBG      = color.RGBA{0x11, 0x11, 0x13, 0xff}
+	colAside   = color.RGBA{0x18, 0x18, 0x1b, 0xff}
+	colFoot    = color.RGBA{0x0c, 0x0c, 0x0e, 0xff}
+	colSelRow  = color.RGBA{0x24, 0x24, 0x2a, 0xff}
+	colMarquee = color.RGBA{0x1c, 0x1c, 0x20, 0xff}
+	colLine    = color.RGBA{0x2a, 0x2a, 0x30, 0xff}
+	colYellow  = color.RGBA{0xff, 0xcc, 0x33, 0xff}
+	colText    = color.RGBA{0xed, 0xed, 0xef, 0xff}
+	colDim     = color.RGBA{0xa6, 0xa6, 0xae, 0xff}
+	colGreen   = color.RGBA{0x7b, 0xe3, 0xa0, 0xff}
+	colRed     = color.RGBA{0xff, 0x6b, 0x7a, 0xff}
+	colScreen  = color.RGBA{0x05, 0x05, 0x07, 0xff}
+)
+
+// Layout of the menu, from the chosen mockup (B - Cabinet).
+const (
+	asideW  = 380
+	headH   = 101 // header incl. the 3 px yellow rule
+	footH   = 44
+	listTop = headH + 8
+	listBot = H - footH - 8
+	rowH    = 54
+	secH    = 39
+	mainX   = asideW + 40
+	mainW   = W - mainX - 40
+	marqY   = 36
+	marqH   = 64
+	bezelY  = marqY + marqH + 18
+	bezelH  = 450
+	metaY   = bezelY + bezelH + 22
 )
 
 // Shell is the whole program as an ebiten.Game.
@@ -42,21 +66,47 @@ type Shell struct {
 	sel     int
 	nav     nav
 	running Machine
-	face    *text.GoTextFaceSource
+	pixel   *text.GoTextFaceSource
+	sans    *text.GoTextFaceSource
 	msg     string
 	msgT    int
 	frames  int
 	roms    []string // found ROM path per game, "" if missing
+	prev    *preview
+	scroll  float64 // list scroll, px
+	rows    []listRow
+}
+
+// listRow is a section header (game < 0) or a game, at y in list space.
+type listRow struct {
+	game int
+	sec  Section
+	y, h float64
 }
 
 // New makes the shell and its one audio context.
 func New() *Shell {
-	src, err := text.NewGoTextFaceSource(bytes.NewReader(fonts.PressStart2P_ttf))
+	pix, err := text.NewGoTextFaceSource(bytes.NewReader(fonts.PressStart2P_ttf))
 	if err != nil {
 		log.Fatal(err)
 	}
-	s := &Shell{ctx: audio.NewContext(SampleRate), face: src}
+	sans, err := text.NewGoTextFaceSource(bytes.NewReader(fonts.MPlus1pRegular_ttf))
+	if err != nil {
+		log.Fatal(err)
+	}
+	s := &Shell{ctx: audio.NewContext(SampleRate), pixel: pix, sans: sans, prev: newPreview()}
 	s.scanROMs()
+	y := 0.0
+	sec := Section(-1)
+	for i, g := range Games {
+		if g.Section != sec {
+			sec = g.Section
+			s.rows = append(s.rows, listRow{game: -1, sec: sec, y: y, h: secH})
+			y += secH
+		}
+		s.rows = append(s.rows, listRow{game: i, y: y, h: rowH})
+		y += rowH
+	}
 	return s
 }
 
@@ -74,7 +124,7 @@ func (s *Shell) Update() error {
 		if err == ebiten.Termination {
 			s.running.Close()
 			s.running = nil
-			s.nav = nav{prevOK: true, prevBack: true} // don't act on buttons still held
+			s.nav.swallow()
 			return nil
 		}
 		return err
@@ -84,7 +134,8 @@ func (s *Shell) Update() error {
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyF5) {
 		s.scanROMs()
-		s.say("ROMS RESCANNED")
+		s.prev.forget()
+		s.say("ROMS AND MEDIA RESCANNED")
 	}
 	in := s.nav.poll()
 	switch {
@@ -93,37 +144,97 @@ func (s *Shell) Update() error {
 	case in.down:
 		s.sel = (s.sel + 1) % len(Games)
 	}
-	if in.back {
+	s.mouse()
+	if in.quit {
 		return ebiten.Termination
 	}
-	if in.ok {
-		s.launch()
+	if in.play {
+		s.launch(false)
+	} else if in.original {
+		s.launch(true)
 	}
+	if s.running == nil {
+		s.prev.sel(s.sel)
+		s.prev.update()
+	}
+	s.followSel()
 	return nil
+}
+
+// mouse: the wheel moves the selection, a click selects, a click on the
+// selected game plays it.
+func (s *Shell) mouse() {
+	if _, dy := ebiten.Wheel(); dy > 0 {
+		s.sel = (s.sel + len(Games) - 1) % len(Games)
+	} else if dy < 0 {
+		s.sel = (s.sel + 1) % len(Games)
+	}
+	if !inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+		return
+	}
+	mx, my := ebiten.CursorPosition()
+	if mx >= asideW || my < listTop || my >= listBot {
+		return
+	}
+	ly := float64(my-listTop) + s.scroll
+	for _, r := range s.rows {
+		if r.game >= 0 && ly >= r.y && ly < r.y+r.h {
+			if r.game == s.sel {
+				s.launch(false)
+			} else {
+				s.sel = r.game
+			}
+		}
+	}
+}
+
+// followSel scrolls the list so the selected game is in view.
+func (s *Shell) followSel() {
+	view := float64(listBot - listTop)
+	for i, r := range s.rows {
+		if r.game != s.sel {
+			continue
+		}
+		top := r.y
+		if i > 0 && s.rows[i-1].game < 0 {
+			top = s.rows[i-1].y // keep a section's header in view with its first game
+		}
+		target := s.scroll
+		if top < target {
+			target = top
+		}
+		if r.y+r.h > target+view {
+			target = r.y + r.h - view
+		}
+		s.scroll += (target - s.scroll) * 0.35
+		if d := target - s.scroll; d > -0.5 && d < 0.5 {
+			s.scroll = target
+		}
+	}
 }
 
 func (s *Shell) say(m string) { s.msg, s.msgT = m, 180 }
 
-func (s *Shell) launch() {
+func (s *Shell) launch(classic bool) {
 	g := Games[s.sel]
-	switch {
-	case g.New == nil:
+	if g.New == nil {
 		s.say(g.Name + " IS COMING SOON")
-	case s.roms[s.sel] == "":
+		return
+	}
+	if s.roms[s.sel] == "" {
 		s.scanROMs()
 		if s.roms[s.sel] == "" {
-			s.say("PUT " + g.ROMZip + " IN THE ROMS FOLDER")
+			s.say("PUT " + strings.ToUpper(g.ROMZip) + " IN THE ROMS FOLDER")
 			return
 		}
-		s.launch()
-	default:
-		m, err := g.New(s.roms[s.sel], s.ctx)
-		if err != nil {
-			s.say(fmt.Sprint(err))
-			return
-		}
-		s.running = m
 	}
+	m, err := g.New(s.roms[s.sel], s.ctx, classic)
+	if err != nil {
+		s.say(strings.ToUpper(fmt.Sprint(err)))
+		return
+	}
+	s.prev.stop()
+	s.running = m
 }
 
 func (s *Shell) Layout(ow, oh int) (int, int) {
@@ -139,93 +250,144 @@ func (s *Shell) Draw(screen *ebiten.Image) {
 		return
 	}
 	screen.Fill(colBG)
-	s.drawTitle(screen)
-	s.drawList(screen)
-	s.drawCard(screen)
-	s.drawFooter(screen)
+	s.drawAside(screen)
+	s.drawMain(screen)
 }
 
-func (s *Shell) text(dst *ebiten.Image, str string, x, y, size float64, c color.Color, align text.Align) {
+func (s *Shell) text(dst *ebiten.Image, src *text.GoTextFaceSource, str string, x, y, size float64, c color.Color, align text.Align) {
 	op := &text.DrawOptions{}
 	op.GeoM.Translate(x, y)
 	op.ColorScale.ScaleWithColor(c)
 	op.PrimaryAlign = align
-	text.Draw(dst, str, &text.GoTextFace{Source: s.face, Size: size}, op)
+	text.Draw(dst, str, &text.GoTextFace{Source: src, Size: size}, op)
 }
 
-func (s *Shell) drawTitle(dst *ebiten.Image) {
-	vector.DrawFilledRect(dst, 0, 0, W, 96, colPanel, false)
-	vector.DrawFilledRect(dst, 0, 96, W, 4, colSel, false)
-	s.text(dst, "MONROEWORLD'S", W/2, 18, 18, colAccent, text.AlignCenter)
-	s.text(dst, "ARCADE++", W/2, 46, 36, colSel, text.AlignCenter)
+func rect(dst *ebiten.Image, x, y, w, h float64, c color.Color) {
+	vector.DrawFilledRect(dst, float32(x), float32(y), float32(w), float32(h), c, false)
 }
 
-const (
-	listX = 40
-	listY = 130
-	rowH  = 64
-	listW = 500
-)
+func (s *Shell) drawAside(dst *ebiten.Image) {
+	rect(dst, 0, 0, asideW, H, colAside)
+	s.text(dst, s.pixel, "MONROEWORLD'S", 26, 30, 10, colDim, text.AlignStart)
+	s.text(dst, s.pixel, "ARCADE++", 26, 52, 24, colYellow, text.AlignStart)
+	rect(dst, 0, headH-3, asideW, 3, colYellow)
 
-func (s *Shell) drawList(dst *ebiten.Image) {
-	y := float64(listY)
-	sec := Section(-1)
-	for i, g := range Games {
-		if g.Section != sec {
-			sec = g.Section
-			s.text(dst, sec.String(), listX, y, 14, colDim, text.AlignStart)
-			y += 28
+	list := dst.SubImage(image.Rect(0, listTop, asideW, listBot)).(*ebiten.Image)
+	for _, r := range s.rows {
+		y := float64(listTop) + r.y - s.scroll
+		if y+r.h < listTop || y > listBot {
+			continue
 		}
-		if i == s.sel {
-			pulse := uint8(160 + 60*((s.frames/20)%2))
-			vector.DrawFilledRect(dst, listX-12, float32(y)-10, listW, rowH-8, colPanel, false)
-			vector.StrokeRect(dst, listX-12, float32(y)-10, listW, rowH-8, 3, color.RGBA{255, pulse, 0, 255}, false)
+		if r.game < 0 {
+			s.text(list, s.pixel, r.sec.String(), 26, y+20, 9, colDim, text.AlignStart)
+			continue
 		}
-		c := colText
-		if g.New == nil {
-			c = colDim
+		g := Games[r.game]
+		c := color.Color(colText)
+		if r.game == s.sel {
+			rect(list, 0, y, asideW, r.h, colSelRow)
+			c = colYellow
+			var p vector.Path
+			p.MoveTo(18, float32(y+21))
+			p.LineTo(28, float32(y+27))
+			p.LineTo(18, float32(y+33))
+			p.Close()
+			vs, is := p.AppendVerticesAndIndicesForFilling(nil, nil)
+			for i := range vs {
+				vs[i].ColorR, vs[i].ColorG, vs[i].ColorB, vs[i].ColorA = 1, 0.8, 0.2, 1
+			}
+			list.DrawTriangles(vs, is, whitePixel(), &ebiten.DrawTrianglesOptions{AntiAlias: true})
 		}
-		s.text(dst, g.Name, listX, y, 22, c, text.AlignStart)
-		s.text(dst, g.Year+"  "+g.Maker, listX, y+28, 12, colDim, text.AlignStart)
-		y += rowH
+		s.text(list, s.pixel, g.Name, 42, y+21, 13, c, text.AlignStart)
+		s.text(list, s.sans, g.Year, asideW-18, y+18, 15, colDim, text.AlignEnd)
+	}
+
+	rect(dst, 0, H-footH, asideW, footH, colFoot)
+	if s.msgT > 0 {
+		s.msgT--
+		s.text(dst, s.pixel, s.msg, asideW/2, H-footH+17, 8, colYellow, text.AlignCenter)
+		return
+	}
+	x := 26.0
+	face := &text.GoTextFace{Source: s.sans, Size: 15}
+	for _, h := range [][2]string{{"A", "Play"}, {"X", "Original"}, {"B", "Quit"}} {
+		s.text(dst, s.sans, h[0], x, H-footH+12, 15, colYellow, text.AlignStart)
+		w, _ := text.Measure(h[0], face, 0)
+		x += w + 7
+		s.text(dst, s.sans, h[1], x, H-footH+12, 15, colDim, text.AlignStart)
+		w, _ = text.Measure(h[1], face, 0)
+		x += w + 26
 	}
 }
 
-func (s *Shell) drawCard(dst *ebiten.Image) {
+var white *ebiten.Image
+
+func whitePixel() *ebiten.Image {
+	if white == nil {
+		white = ebiten.NewImage(3, 3)
+		white.Fill(color.White)
+	}
+	return white.SubImage(image.Rect(1, 1, 2, 2)).(*ebiten.Image)
+}
+
+func (s *Shell) drawMain(dst *ebiten.Image) {
 	g := Games[s.sel]
-	x, y := float32(580), float32(130)
-	w, h := float32(W-580-40), float32(540)
-	vector.DrawFilledRect(dst, x, y, w, h, colPanel, false)
-	vector.StrokeRect(dst, x, y, w, h, 2, colDim, false)
-	// the screen: live attract mode goes here
-	sx, sy, sw, sh := x+30, y+30, w-60, float32(330)
-	vector.DrawFilledRect(dst, sx, sy, sw, sh, color.Black, false)
-	vector.StrokeRect(dst, sx, sy, sw, sh, 2, colAccent, false)
-	if (s.frames/30)%2 == 0 {
-		s.text(dst, "INSERT COIN", float64(sx+sw/2), float64(sy+sh/2-8), 16, colSel, text.AlignCenter)
+
+	// marquee strip
+	rect(dst, mainX, marqY, mainW, marqH, colMarquee)
+	rect(dst, mainX, marqY, mainW, 2, colYellow)
+	rect(dst, mainX, marqY+marqH-2, mainW, 2, colYellow)
+	s.text(dst, s.pixel, g.Name, mainX+mainW/2, marqY+21, 22, colYellow, text.AlignCenter)
+
+	// bezel and screen
+	rect(dst, mainX, bezelY, mainW, bezelH, color.Black)
+	vector.StrokeRect(dst, mainX+0.5, bezelY+0.5, mainW-1, bezelH-1, 1, colLine, false)
+	sx, sy, sw, sh := float64(mainX+10), float64(bezelY+10), float64(mainW-20), float64(bezelH-20)
+	rect(dst, sx, sy, sw, sh, colScreen)
+	if im := s.prev.image(s.sel); im != nil {
+		fw, fh := float64(im.Bounds().Dx()), float64(im.Bounds().Dy())
+		k := min(sw/fw, sh/fh)
+		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+		op.GeoM.Scale(k, k)
+		op.GeoM.Translate(sx+(sw-fw*k)/2, sy+(sh-fh*k)/2)
+		dst.DrawImage(im, op)
+	} else {
+		s.text(dst, s.sans, "No screenshot - add media\\"+g.MediaName()+"\\snap.png", sx+sw/2, sy+sh/2-10, 15, colDim, text.AlignCenter)
 	}
-	ty := float64(sy + sh + 30)
-	s.text(dst, g.Name, float64(x+30), ty, 24, colText, text.AlignStart)
-	s.text(dst, g.Maker+" - "+g.Year+" - "+g.Section.String(), float64(x+30), ty+40, 12, colDim, text.AlignStart)
+
+	// details
+	colW := (mainW - 48) / 3
+	meta := [][2]string{{"YEAR", g.Year}, {"MAKER", g.Maker}, {"GENRE", g.Genre},
+		{"PLAYERS", g.Players}, {"CONTROLS", g.Controls}, {"DISPLAY", g.Display}}
+	for i, m := range meta {
+		x := float64(mainX + (i%3)*(colW+24))
+		y := float64(metaY + (i/3)*54)
+		s.text(dst, s.pixel, m[0], x, y, 8, colDim, text.AlignStart)
+		s.text(dst, s.sans, m[1], x, y+14, 17, colText, text.AlignStart)
+	}
+	ly := float64(metaY + 2*54 + 6)
+	rect(dst, mainX, ly, mainW, 1, colLine)
+	s.text(dst, s.sans, "PLUS", mainX, ly+16, 15, colDim, text.AlignStart)
+	s.text(dst, s.sans, g.Plus, mainX+56, ly+16, 15, colText, text.AlignStart)
 	var status string
 	var sc color.Color
 	switch {
 	case g.New == nil:
-		status, sc = "COMING SOON TO ARCADE++", colDim
+		status, sc = "COMING SOON", colDim
 	case s.roms[s.sel] == "":
-		status, sc = "ROM MISSING: "+g.ROMZip, colRed
+		status, sc = "NEEDS "+strings.ToUpper(g.ROMZip), colRed
 	default:
-		status, sc = "READY - PRESS START", colGreen
+		status, sc = "INSERT COIN", colGreen
+		if (s.frames/30)%2 == 1 {
+			sc = colYellow
+		}
 	}
-	s.text(dst, status, float64(x+30), ty+80, 14, sc, text.AlignStart)
+	s.text(dst, s.pixel, status, mainX+mainW, ly+20, 10, sc, text.AlignEnd)
 }
 
-func (s *Shell) drawFooter(dst *ebiten.Image) {
-	vector.DrawFilledRect(dst, 0, H-56, W, 56, colPanel, false)
-	if s.msgT > 0 {
-		s.msgT--
-		s.text(dst, s.msg, W/2, H-36, 14, colSel, text.AlignCenter)
-		return
+// Select picks a game in the menu.
+func (s *Shell) Select(i int) {
+	if i >= 0 && i < len(Games) {
+		s.sel = i
 	}
-	s.text(dst, "UP/DOWN SELECT   ENTER/A PLAY   ESC QUIT   F11 FULL SCREEN   F5 RESCAN ROMS", W/2, H-36, 11, colDim, text.AlignCenter)
 }

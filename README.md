@@ -20,9 +20,23 @@ folder next to the program: `timeplt.zip`, `btime.zip` (and `btimem.zip`),
 `zookeep.zip`, `mrdo.zip`, `gyruss.zip`, `startrek.zip`, `starwars.zip`.
 Press F5 in the menu to rescan.
 
+## Screenshots and videos
+
+Each game's preview comes from `media\<rom set>\` next to the program, e.g.
+`media\timeplt\`:
+
+- `snap.png` (or `.jpg`) - the still, shown straight away
+- `snap.mpg` - an MPEG-1 video that replaces the still once the game has been
+  selected for about a second, looping, silent
+
+Make the video from any capture with ffmpeg:
+
+    ffmpeg -i capture.mp4 -t 30 -vf scale=640:-2 -c:v mpeg1video -q:v 4 -an snap.mpg
+
 ## Controls
 
-Menu: up/down to choose, Enter or A to play, Esc to quit, F11 full screen.
+Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to
+play the original (no extras), Esc or B to quit, F11 full screen, F5 rescan.
 In a game, Esc (or holding Select + Start) goes back to the menu; each game's
 own controls are unchanged from its standalone release.
 
