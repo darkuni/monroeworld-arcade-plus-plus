@@ -72,6 +72,7 @@ type Shell struct {
 	msgT    int
 	frames  int
 	roms    [][]string // ROM sets found per game, nil if none
+	confirm bool       // the running game asked to leave: "return to menu?"
 	errMsg  string     // why the selected game wouldn't start
 	errGame int
 	prev    *preview
@@ -126,10 +127,24 @@ func (s *Shell) scanROMs() {
 func (s *Shell) Update() error {
 	s.frames++
 	if s.running != nil {
+		if s.confirm {
+			// the game is paused under the prompt
+			yes, no := s.nav.confirmInput()
+			switch {
+			case yes:
+				s.running.Close()
+				s.running = nil
+				s.confirm = false
+				s.nav.swallow()
+			case no:
+				s.confirm = false
+			}
+			return nil
+		}
 		err := s.running.Update()
 		if err == ebiten.Termination {
-			s.running.Close()
-			s.running = nil
+			// Esc on the game's title screen: ask before leaving it
+			s.confirm = true
 			s.nav.swallow()
 			return nil
 		}
@@ -255,6 +270,9 @@ func (s *Shell) Layout(ow, oh int) (int, int) {
 func (s *Shell) Draw(screen *ebiten.Image) {
 	if s.running != nil {
 		s.running.Draw(screen)
+		if s.confirm {
+			s.drawConfirm(screen)
+		}
 		return
 	}
 	screen.Fill(colBG)
@@ -406,3 +424,22 @@ func (s *Shell) Select(i int) {
 
 // Play starts the selected game, as the play button does.
 func (s *Shell) Play() { s.launch(false) }
+
+// drawConfirm puts the "return to menu?" prompt over the paused game, sized
+// to whatever canvas the game draws on.
+func (s *Shell) drawConfirm(dst *ebiten.Image) {
+	b := dst.Bounds()
+	w, h := float64(b.Dx()), float64(b.Dy())
+	rect(dst, 0, 0, w, h, color.RGBA{0, 0, 0, 0xb0})
+	big := max(8, h/18)
+	small := max(6, h/40)
+	bh := big*2 + small*3.5
+	bw := min(w*0.9, big*20)
+	bx, by := (w-bw)/2, (h-bh)/2
+	rect(dst, bx, by, bw, bh, colMarquee)
+	t := max(1, h/240)
+	rect(dst, bx, by, bw, t*2, colYellow)
+	rect(dst, bx, by+bh-t*2, bw, t*2, colYellow)
+	s.text(dst, s.pixel, "RETURN TO MENU?", w/2, by+big*0.8, big, colYellow, text.AlignCenter)
+	s.text(dst, s.pixel, "A / ENTER  YES      B / ESC  NO", w/2, by+big*2.2, small, colText, text.AlignCenter)
+}

@@ -61,3 +61,21 @@ func (n *nav) repeat(i int, on bool) bool {
 	h := n.held[i]
 	return h == 1 || (h > 18 && (h-18)%5 == 0)
 }
+
+// confirmInput reads the "return to menu?" prompt: Enter, Y or the pad's A
+// says yes; Esc, N or the pad's B says no.
+func (n *nav) confirmInput() (yes, no bool) {
+	jp := inpututil.IsKeyJustPressed
+	var a, b bool
+	for _, id := range ebiten.AppendGamepadIDs(nil) {
+		if !ebiten.IsStandardGamepadLayoutAvailable(id) {
+			continue
+		}
+		a = a || ebiten.IsStandardGamepadButtonPressed(id, ebiten.StandardGamepadButtonRightBottom)
+		b = b || ebiten.IsStandardGamepadButtonPressed(id, ebiten.StandardGamepadButtonRightRight)
+	}
+	yes = jp(ebiten.KeyEnter) || jp(ebiten.KeyNumpadEnter) || jp(ebiten.KeyY) || (a && !n.prev[0])
+	no = jp(ebiten.KeyEscape) || jp(ebiten.KeyN) || jp(ebiten.KeyBackspace) || (b && !n.prev[2])
+	n.prev[0], n.prev[2] = a, b
+	return
+}

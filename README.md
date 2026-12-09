@@ -37,8 +37,10 @@ Make the video from any capture with ffmpeg:
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to
 play the original (no extras), Esc or B to quit, F11 full screen, F5 rescan.
-In a game, Esc (or holding Select + Start) goes back to the menu; each game's
-own controls are unchanged from its standalone release.
+In a game, Esc (or holding Select + Start) ends the game in progress and goes
+back to its title screen; on the title screen it asks "Return to menu?"
+(A / Enter yes, B / Esc no). Each game's own controls are unchanged from its
+standalone release.
 
 ## Building
 
