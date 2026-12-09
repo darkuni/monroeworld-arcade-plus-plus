@@ -18,7 +18,7 @@ require (
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7
 	github.com/darkuni/kicker-arcade-recomp v0.0.0-20261209150259-bb688dc6f1ca
 	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326
-	github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209150454-0539fe88ad51
+	github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209154449-c6489701389f
 	github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209150253-d02ef6cf06b0
 	github.com/darkuni/scramble-arcade-recomp v0.0.0-20261209150257-8ce3462d92c9
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
