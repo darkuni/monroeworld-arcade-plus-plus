@@ -12,12 +12,18 @@ switch back to the original.
 | Zoo Keeper+ (Taito, 1982) | |
 | Mr. Do!+ (Universal, 1982) | |
 | Gyruss++ (Konami, 1983) | |
+| Phoenix+ (Amstar / Centuri, 1980) | |
+| Scramble+ (Konami, 1981) | |
+| Pooyan+ (Konami, 1982) | |
+| Kicker+ (Konami, 1985) | |
 
 ## ROMs
 
 No manufacturer data is included. Put your own MAME ROM zips in a `roms`
 folder next to the program: `timeplt.zip`, `btime.zip` and/or `btimem.zip`,
-`zookeep.zip`, `mrdo.zip`, `gyruss.zip`, `startrek.zip`, `starwars.zip`.
+`zookeep.zip`, `mrdo.zip`, `gyruss.zip`, `phoenix.zip`, `scramble.zip`,
+`pooyan.zip`, `kicker.zip` (or `shaolins.zip`), `startrek.zip`,
+`starwars.zip`.
 Press F5 in the menu to rescan.
 
 ## Screenshots and videos

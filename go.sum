@@ -2,8 +2,16 @@ github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209032229-a5
 github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209032229-a5f91ef00660/go.mod h1:BOZfv4TK44UWhfD74/P3vp0FquvrldQQEVrdPcVeMRs=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7 h1:IDFbzk56sRmSusuLsIee3AQNnoQSBbeb2z73byPsP6E=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7/go.mod h1:0qqGwNlpms294fZ2RLyEYeALKb5cZoYGSqkm4jZNbqk=
+github.com/darkuni/kicker-arcade-recomp v0.0.0-20261209051931-fa8ba8a893e2 h1:5+IgR9tvitluZWOy26D4LidTUCAs2xpuhJOAszRQurs=
+github.com/darkuni/kicker-arcade-recomp v0.0.0-20261209051931-fa8ba8a893e2/go.mod h1:mqguatcCYOnog4qHkfZC3vaeVYT0m+X/Le7/cqj5Epo=
 github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326 h1:s1eN2lR88OcEoXO1WLDnEHxccm8AMUnjJ6oTULdvsgk=
 github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326/go.mod h1:TLDqEvm95zXdohDwteitg/XCv/roVyppZpfdIP69qec=
+github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209053140-cc6ee9e708a2 h1:y+0wQqp0Fs7G5iUEAuHgACL0jC/nbfDAZ4SwlRudyaE=
+github.com/darkuni/phoenix-arcade-recomp v0.0.0-20261209053140-cc6ee9e708a2/go.mod h1:IEiWDlfHXD+qiD39EJ/PmS0unnQfYEaaa/PNkGJWNZg=
+github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209050149-9b2cbdd53501 h1:PqyoS+dyODWy2VoymySsYpywfdX1sTX5w7h9F5WlqPg=
+github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209050149-9b2cbdd53501/go.mod h1:XxkPjY14hvpCwrSa6puneJduKZ4NxuOSoVfyTPHDjQs=
+github.com/darkuni/scramble-arcade-recomp v0.0.0-20261209051935-29e3b35bbf5f h1:nnjj4e56N+M7AfbQ6PwvbFSOj4UFuJ4/ViCct9w+IKA=
+github.com/darkuni/scramble-arcade-recomp v0.0.0-20261209051935-29e3b35bbf5f/go.mod h1:vYHWdFzQPA5CUgtrmuL0A+mt0cZuPas7NM4lQH8E+/k=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9 h1:7M3UUtvW39Pw1O0hSfthYiXRY72b6/2uVmXgk/AZx9c=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9/go.mod h1:m8QUKB05Vi2/08JHRl++H+nbBunjSuNDcVDlGYNiuHA=
 github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209034705-abc8f8acdb14 h1:y4arc0Cif46sFrbXN8zFFXjIcmwg+mOxe5WMfnqpqkc=

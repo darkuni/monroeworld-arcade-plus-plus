@@ -8,7 +8,11 @@ import (
 
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
+	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
 	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
+	phoenix "github.com/darkuni/phoenix-arcade-recomp/cabinet"
+	pooyan "github.com/darkuni/pooyan-arcade-recomp/cabinet"
+	scramble "github.com/darkuni/scramble-arcade-recomp/cabinet"
 	startrek "github.com/darkuni/star-trek-arcade-recomp/cabinet"
 	starwars "github.com/darkuni/starwars-arcade-recomp/cabinet"
 	timepilot "github.com/darkuni/time-pilot-arcade-landscape-recomp/cabinet"
@@ -93,6 +97,30 @@ var Games = []Entry{
 		ROMZip: "gyruss.zip", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return gyruss.New(gyruss.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
+	{Name: "PHOENIX+", Year: "1980", Maker: "Amstar / Centuri", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "2-way joystick, fire, shield", Display: "Raster, widescreen", Plus: "Component-level sound board, stats",
+		ROMZip: "phoenix.zip", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return phoenix.New(phoenix.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
+	{Name: "SCRAMBLE+", Year: "1981", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "8-way joystick, laser, bomb", Display: "Raster, widescreen", Plus: "Lasers, bombs, targets, hit rate",
+		ROMZip: "scramble.zip", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return scramble.New(scramble.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
+	{Name: "POOYAN+", Year: "1982", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "2-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Arrows, wolves, accuracy",
+		ROMZip: "pooyan.zip", ROMAlt: []string{"pooyans.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return pooyan.New(pooyan.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
+	{Name: "KICKER+", Year: "1985", Maker: "Konami", Genre: "Beat 'em up", Players: "1-2 alternating",
+		Controls: "4-way joystick, kick, jump", Display: "Raster, widescreen", Plus: "Kicks, foes beaten, hit rate",
+		ROMZip: "kicker.zip", ROMAlt: []string{"shaolins.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return kicker.New(kicker.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		}},
 	{Name: "STAR TREK", Year: "1982", Maker: "Sega", Genre: "Space combat", Players: "1",
 		Controls: "Spinner, 4 buttons", Display: "Color vector", Plus: "True-luminance vector look",
