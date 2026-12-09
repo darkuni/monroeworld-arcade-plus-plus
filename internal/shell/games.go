@@ -91,7 +91,8 @@ var Games = []Entry{
 		ROMZip: "zookeep.zip", ROMAlt: []string{"zookeeper.zip", "zookeep2.zip", "zookeep3.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return zookeeper.New(zookeeper.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: zookeeper.AchievementGame, Achievements: func() []Achievement { return achDefs(zookeeper.Achievements()) }},
 	{Name: "MR. DO!+", Year: "1982", Maker: "Universal", Genre: "Maze", Players: "1-2 alternating",
 		Controls: "4-way joystick, 1 button", Display: "Raster, widescreen", Plus: "On-screen DIP switches, both secrets",
 		ROMZip: "mrdo.zip", ROMAlt: []string{"mrdobl.zip"}, Section: Raster,

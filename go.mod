@@ -23,7 +23,7 @@ require (
 	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261209222204-bbcbfddb5618
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209222204-776ce6ac816e
-	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209032231-fd89d64a9740
+	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209233618-9f8432a873a5
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )
 

@@ -78,13 +78,13 @@ live once these ports have official sets on RetroAchievements.
 
 ## Achievements
 
-Time Pilot+, Burger Time+, Mr. Do!+, Gyruss++, Phoenix+, Scramble+, Pooyan+,
-Kicker+ and Star Wars have achievement sets, listed beside the preview in the
+Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Gyruss++, Phoenix+,
+Scramble+, Pooyan+, Kicker+ and Star Wars have achievement sets, listed beside the preview in the
 menu with what's earned and the points. Where RetroAchievements has a set for
 the arcade game (Time Pilot, BurgerTime, Mr. Do!, Gyruss, Phoenix, Pooyan,
 Star Wars), ours is that set: the same achievements, points and rules, built
-from the set's code notes. Scramble and Kicker have sets of our own. Zoo
-Keeper and Star Trek are next. A pop-up and chime mark each unlock.
+from the set's code notes. Scramble, Kicker and Zoo Keeper have sets of
+our own. Star Trek is next. A pop-up and chime mark each unlock.
 
 Progress is one file, shared by Arcade++ and the standalone builds, in
 `%AppData%\monroeworld-arcadepp\achievements.json` (Windows) or
