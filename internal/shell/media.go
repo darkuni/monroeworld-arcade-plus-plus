@@ -104,3 +104,8 @@ func (p *preview) forget() {
 	p.stills = map[int]*ebiten.Image{}
 	p.noVideo = map[int]bool{}
 }
+
+// sounding reports whether a preview video is playing its sound.
+func (p *preview) sounding() bool {
+	return p.clip != nil && p.clip.player != nil && p.clip.any
+}

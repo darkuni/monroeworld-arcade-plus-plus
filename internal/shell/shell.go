@@ -79,6 +79,7 @@ type Shell struct {
 	scroll  float64 // list scroll, px
 	rows    []listRow
 	set     Settings
+	music   *music
 }
 
 // listRow is a section header (game < 0) or a game, at y in list space.
@@ -100,6 +101,7 @@ func New() *Shell {
 	}
 	ctx := audio.NewContext(SampleRate)
 	s := &Shell{ctx: ctx, pixel: pix, sans: sans, prev: newPreview(ctx), set: LoadSettings()}
+	s.music = startMusic(ctx)
 	s.scanROMs()
 	y := 0.0
 	sec := Section(-1)
@@ -152,6 +154,7 @@ func (s *Shell) Update() error {
 				s.confirm = false
 				s.nav.swallow()
 				ebiten.SetCursorMode(ebiten.CursorModeVisible)
+				s.music.resume()
 			case no:
 				s.confirm = false
 			}
@@ -187,6 +190,26 @@ func (s *Shell) Update() error {
 			s.say("FULL SCREEN: OFF")
 		}
 	}
+	if in.music {
+		s.set.NoMusic = !s.set.NoMusic
+		s.set.save()
+		if s.set.NoMusic {
+			s.say("MUSIC: OFF")
+		} else {
+			s.say("MUSIC: ON")
+		}
+	}
+	if in.louder || in.quieter {
+		lv := int(s.set.musicLevel()*100 + 0.5)
+		if in.louder {
+			lv = min(100, lv+10)
+		} else {
+			lv = max(10, lv-10)
+		}
+		s.set.MusicLevel, s.set.NoMusic = lv, false
+		s.set.save()
+		s.say(fmt.Sprintf("MUSIC VOLUME: %d%%", lv))
+	}
 	if in.quit {
 		return ebiten.Termination
 	}
@@ -198,6 +221,12 @@ func (s *Shell) Update() error {
 	if s.running == nil {
 		s.prev.sel(s.sel)
 		s.prev.update()
+		// the music steps aside while a preview video plays its sound
+		lv := s.set.musicLevel()
+		if s.set.NoMusic || s.prev.sounding() {
+			lv = 0
+		}
+		s.music.level(lv)
 	}
 	s.followSel()
 	return nil
@@ -278,6 +307,7 @@ func (s *Shell) launch(classic bool) {
 	}
 	s.errMsg = ""
 	s.prev.stop()
+	s.music.pause()
 	s.running = m
 }
 

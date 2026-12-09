@@ -36,6 +36,16 @@ Make the video from any capture with ffmpeg:
 
 (`-an` in place of the `-c:a ...` options makes a silent one.)
 
+## Menu music
+
+Every `.wav` (8/16/24/32-bit or float), `.ogg` and `.mp3` in a `music` folder
+next to the program plays in the menu, one after another (shuffled after the
+first round). A track that ends on a decaying tail - a loop rendered with its
+reverb left on - loops at the last whole second before the tail, with the
+tail mixed over the start of the next pass, so the join is seamless. The
+music fades out while a preview video plays its sound, and stops while a game
+runs. M (or the left bumper) turns it on and off, - and = set its volume.
+
 ## Controls
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to

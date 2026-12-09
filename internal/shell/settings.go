@@ -9,6 +9,17 @@ import (
 // Settings are Arcade++'s own, kept for every game.
 type Settings struct {
 	Fullscreen bool `json:"fullscreen"`
+	NoMusic    bool `json:"no_music"`
+	// MusicLevel is the menu music's volume in percent (0: the default, 60)
+	MusicLevel int `json:"music_level"`
+}
+
+// musicLevel is the music volume as a gain.
+func (s Settings) musicLevel() float32 {
+	if s.MusicLevel <= 0 {
+		return 0.6
+	}
+	return float32(s.MusicLevel) / 100
 }
 
 func settingsFile() string {
