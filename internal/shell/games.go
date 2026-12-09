@@ -57,6 +57,10 @@ type Entry struct {
 	// New starts the game from the sets found (classic: the original
 	// picture, no extras); nil until the port is wired into Arcade++.
 	New func(roms []string, ctx *audio.Context, classic bool) (Machine, error)
+	// AchGame names the game in the shared progress file; Achievements is
+	// its set (nil until the port has one).
+	AchGame      string
+	Achievements func() []Achievement
 }
 
 // ROMSets is every set name the game can use, main one first.
@@ -103,25 +107,29 @@ var Games = []Entry{
 		ROMZip: "phoenix.zip", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return phoenix.New(phoenix.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: phoenix.AchievementGame, Achievements: func() []Achievement { return achDefs(phoenix.Achievements()) }},
 	{Name: "SCRAMBLE+", Year: "1981", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, laser, bomb", Display: "Raster, widescreen", Plus: "Lasers, bombs, targets, hit rate",
 		ROMZip: "scramble.zip", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return scramble.New(scramble.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: scramble.AchievementGame, Achievements: func() []Achievement { return achDefs(scramble.Achievements()) }},
 	{Name: "POOYAN+", Year: "1982", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "2-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Arrows, wolves, accuracy",
 		ROMZip: "pooyan.zip", ROMAlt: []string{"pooyans.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return pooyan.New(pooyan.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: pooyan.AchievementGame, Achievements: func() []Achievement { return achDefs(pooyan.Achievements()) }},
 	{Name: "KICKER+", Year: "1985", Maker: "Konami", Genre: "Beat 'em up", Players: "1-2 alternating",
 		Controls: "4-way joystick, kick, jump", Display: "Raster, widescreen", Plus: "Kicks, foes beaten, hit rate",
 		ROMZip: "kicker.zip", ROMAlt: []string{"shaolins.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return kicker.New(kicker.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
-		}},
+		},
+		AchGame: kicker.AchievementGame, Achievements: func() []Achievement { return achDefs(kicker.Achievements()) }},
 	{Name: "STAR TREK", Year: "1982", Maker: "Sega", Genre: "Space combat", Players: "1",
 		Controls: "Spinner, 4 buttons", Display: "Color vector", Plus: "True-luminance vector look",
 		ROMZip: "startrek.zip", Section: Vector,

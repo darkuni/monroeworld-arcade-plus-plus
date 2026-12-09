@@ -61,13 +61,34 @@ the program replaces it.
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to
 play the original (no extras), F11 / Alt+Enter or Y for full screen, Esc or B
-to quit, F5 rescan. Full screen is remembered, and applies to every game: a
+to quit, F5 rescan, Tab or Select for Options. Full screen is remembered, and applies to every game: a
 game's own full-screen switch changes it too.
 In a game, Esc (or holding Select + Start) ends the game in progress and goes
 back to its title screen; on the title screen it asks "Return to menu?"
 (A / Enter yes, B / Esc no). Star Wars and Star Trek keep Esc for their
 settings menu, which offers END GAME (back to the title screen) and EXIT TO
 ARCADE++. Each game's own controls are unchanged from its standalone release.
+
+## Options
+
+Tab or the pad's Select opens Options: full screen, menu music and its volume,
+achievements on or off, and reset achievements (one game or all of them;
+press A twice). The RetroAchievements sign-in is there but grayed out: it goes
+live once these ports have official sets on RetroAchievements.
+
+## Achievements
+
+Phoenix+, Scramble+, Pooyan+ and Kicker+ have achievement sets, listed beside
+the preview in the menu with what's earned and the points. Where
+RetroAchievements has a set for the arcade game, ours follows it; the rest are
+written in the same style. A pop-up and chime mark each unlock.
+
+Progress is one file, shared by Arcade++ and the standalone builds, in
+`%AppData%\monroeworld-arcadepp\achievements.json` (Windows) or
+`~/.config/monroeworld-arcadepp/achievements.json` (Linux / SteamOS).
+Achievements are earned only with the factory DIP switch settings (cabinet
+type and demo sounds don't matter); with anything else changed, the game
+says so at the bottom of the screen.
 
 ## Building
 

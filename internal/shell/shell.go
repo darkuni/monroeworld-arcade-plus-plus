@@ -56,8 +56,12 @@ const (
 	marqY   = 36
 	marqH   = 64
 	bezelY  = marqY + marqH + 18
-	bezelH  = 450
-	metaY   = bezelY + bezelH + 22
+	bezelW  = 500 // the preview, left of the achievements panel
+	bezelH  = 300
+	metaY   = bezelY + bezelH + 24
+	achX    = mainX + bezelW + 20
+	achW    = mainW - bezelW - 20
+	achBot  = H - footH - 20
 )
 
 // Shell is the whole program as an ebiten.Game.
@@ -82,6 +86,8 @@ type Shell struct {
 	music   *music
 	moveSfx *audio.Player
 	lastSel int
+	opts    *options // the Options page, while open
+	ach     achFile  // achievement progress, re-read now and then
 }
 
 // listRow is a section header (game < 0) or a game, at y in list space.
@@ -102,7 +108,7 @@ func New() *Shell {
 		log.Fatal(err)
 	}
 	ctx := audio.NewContext(SampleRate)
-	s := &Shell{ctx: ctx, pixel: pix, sans: sans, prev: newPreview(ctx), set: LoadSettings()}
+	s := &Shell{ctx: ctx, pixel: pix, sans: sans, prev: newPreview(ctx), set: LoadSettings(), ach: loadAch()}
 	s.music = startMusic(ctx)
 	s.moveSfx = moveSound(ctx)
 	s.scanROMs()
@@ -158,6 +164,7 @@ func (s *Shell) Update() error {
 				s.nav.swallow()
 				ebiten.SetCursorMode(ebiten.CursorModeVisible)
 				s.music.resume()
+				s.ach = loadAch()
 			case no:
 				s.confirm = false
 			}
@@ -177,7 +184,25 @@ func (s *Shell) Update() error {
 		s.prev.forget()
 		s.say("ROMS AND MEDIA RESCANNED")
 	}
+	if s.frames%120 == 0 {
+		s.ach = loadAch() // a standalone build may have earned something
+	}
 	in := s.nav.poll()
+	if s.opts != nil {
+		s.updateOptions(in)
+		lv := s.set.musicLevel()
+		if s.set.NoMusic {
+			lv = 0
+		}
+		s.music.level(lv)
+		return nil
+	}
+	if in.options {
+		s.openOptions()
+		s.moveSfx.Rewind()
+		s.moveSfx.Play()
+		return nil
+	}
 	switch {
 	case in.up:
 		s.sel = (s.sel + len(Games) - 1) % len(Games)
@@ -336,7 +361,12 @@ func (s *Shell) Draw(screen *ebiten.Image) {
 	}
 	screen.Fill(colBG)
 	s.drawAside(screen)
+	if s.opts != nil {
+		s.drawOptions(screen)
+		return
+	}
 	s.drawMain(screen)
+	s.drawAchievements(screen)
 }
 
 func (s *Shell) text(dst *ebiten.Image, src *text.GoTextFaceSource, str string, x, y, size float64, c color.Color, align text.Align) {
@@ -395,13 +425,17 @@ func (s *Shell) drawAside(dst *ebiten.Image) {
 	}
 	x := 26.0
 	face := &text.GoTextFace{Source: s.sans, Size: 15}
-	for _, h := range [][2]string{{"A", "Play"}, {"X", "Original"}, {"Y", "Full screen"}, {"B", "Quit"}} {
+	hints := [][2]string{{"A", "Play"}, {"X", "Original"}, {"SELECT", "Options"}, {"B", "Quit"}}
+	if s.opts != nil {
+		hints = [][2]string{{"A", "Change"}, {"< >", "Adjust"}, {"B", "Back"}}
+	}
+	for _, h := range hints {
 		s.text(dst, s.sans, h[0], x, H-footH+12, 15, colYellow, text.AlignStart)
 		w, _ := text.Measure(h[0], face, 0)
 		x += w + 7
 		s.text(dst, s.sans, h[1], x, H-footH+12, 15, colDim, text.AlignStart)
 		w, _ = text.Measure(h[1], face, 0)
-		x += w + 20
+		x += w + 16
 	}
 }
 
@@ -425,13 +459,13 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 	s.text(dst, s.pixel, g.Name, mainX+mainW/2, marqY+21, 22, colYellow, text.AlignCenter)
 
 	// bezel and screen
-	rect(dst, mainX, bezelY, mainW, bezelH, color.Black)
-	vector.StrokeRect(dst, mainX+0.5, bezelY+0.5, mainW-1, bezelH-1, 1, colLine, false)
-	sx, sy, sw, sh := float64(mainX+10), float64(bezelY+10), float64(mainW-20), float64(bezelH-20)
+	rect(dst, mainX, bezelY, bezelW, bezelH, color.Black)
+	vector.StrokeRect(dst, mainX+0.5, bezelY+0.5, bezelW-1, bezelH-1, 1, colLine, false)
+	sx, sy, sw, sh := float64(mainX+10), float64(bezelY+10), float64(bezelW-20), float64(bezelH-20)
 	rect(dst, sx, sy, sw, sh, colScreen)
 	if s.errMsg != "" && s.errGame == s.sel {
 		for i, line := range strings.Split(s.errMsg, "\n") {
-			s.text(dst, s.sans, line, sx+24, sy+20+float64(i)*22, 16, colRed, text.AlignStart)
+			s.text(dst, s.sans, line, sx+16, sy+16+float64(i)*20, 14, colRed, text.AlignStart)
 		}
 	} else if im := s.prev.image(s.sel); im != nil {
 		fw, fh := float64(im.Bounds().Dx()), float64(im.Bounds().Dy())
@@ -441,23 +475,23 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 		op.GeoM.Translate(sx+(sw-fw*k)/2, sy+(sh-fh*k)/2)
 		dst.DrawImage(im, op)
 	} else {
-		s.text(dst, s.sans, "No screenshot - add media\\"+g.MediaName()+"\\snap.png", sx+sw/2, sy+sh/2-10, 15, colDim, text.AlignCenter)
+		s.text(dst, s.sans, "No screenshot - add media\\"+g.MediaName()+"\\snap.png", sx+sw/2, sy+sh/2-10, 13, colDim, text.AlignCenter)
 	}
 
 	// details
-	colW := (mainW - 48) / 3
+	colW := (bezelW - 20) / 2
 	meta := [][2]string{{"YEAR", g.Year}, {"MAKER", g.Maker}, {"GENRE", g.Genre},
 		{"PLAYERS", g.Players}, {"CONTROLS", g.Controls}, {"DISPLAY", g.Display}}
 	for i, m := range meta {
-		x := float64(mainX + (i%3)*(colW+24))
-		y := float64(metaY + (i/3)*54)
+		x := float64(mainX + (i%2)*(colW+20))
+		y := float64(metaY + (i/2)*50)
 		s.text(dst, s.pixel, m[0], x, y, 8, colDim, text.AlignStart)
-		s.text(dst, s.sans, m[1], x, y+14, 17, colText, text.AlignStart)
+		s.text(dst, s.sans, m[1], x, y+13, 16, colText, text.AlignStart)
 	}
-	ly := float64(metaY + 2*54 + 6)
-	rect(dst, mainX, ly, mainW, 1, colLine)
-	s.text(dst, s.sans, "PLUS", mainX, ly+16, 15, colDim, text.AlignStart)
-	s.text(dst, s.sans, g.Plus, mainX+56, ly+16, 15, colText, text.AlignStart)
+	ly := float64(metaY + 3*50 + 4)
+	rect(dst, mainX, ly, bezelW, 1, colLine)
+	s.text(dst, s.sans, "PLUS", mainX, ly+14, 15, colDim, text.AlignStart)
+	s.text(dst, s.sans, g.Plus, mainX+52, ly+14, 15, colText, text.AlignStart)
 	var status string
 	var sc color.Color
 	switch {
@@ -471,7 +505,7 @@ func (s *Shell) drawMain(dst *ebiten.Image) {
 			sc = colYellow
 		}
 	}
-	s.text(dst, s.pixel, status, mainX+mainW, ly+20, 10, sc, text.AlignEnd)
+	s.text(dst, s.pixel, status, mainX, ly+52, 10, sc, text.AlignStart)
 }
 
 // Select picks a game in the menu.

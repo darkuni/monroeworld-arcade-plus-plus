@@ -9,13 +9,14 @@ import (
 type navState struct {
 	up, down, play, original, quit, fullscreen bool
 	music, louder, quieter                     bool
+	left, right, options                       bool
 }
 
 // nav turns held directions into presses with key repeat, and buttons into
 // one-frame presses.
 type nav struct {
-	held [2]int
-	prev [5]bool // gamepad play, original, quit, full screen, music last frame
+	held [4]int
+	prev [6]bool // gamepad play, original, quit, full screen, music, options last frame
 }
 
 func (n *nav) poll() navState {
@@ -23,7 +24,9 @@ func (n *nav) poll() navState {
 	jp := inpututil.IsKeyJustPressed
 	up := k(ebiten.KeyUp) || k(ebiten.KeyW)
 	down := k(ebiten.KeyDown) || k(ebiten.KeyS)
-	var pad [5]bool
+	left := k(ebiten.KeyLeft) || k(ebiten.KeyA)
+	right := k(ebiten.KeyRight) || k(ebiten.KeyD)
+	var pad [6]bool
 	for _, id := range ebiten.AppendGamepadIDs(nil) {
 		if !ebiten.IsStandardGamepadLayoutAvailable(id) {
 			continue
@@ -32,11 +35,15 @@ func (n *nav) poll() navState {
 		y := ebiten.StandardGamepadAxisValue(id, ebiten.StandardGamepadAxisLeftStickVertical)
 		up = up || b(ebiten.StandardGamepadButtonLeftTop) || y < -0.5
 		down = down || b(ebiten.StandardGamepadButtonLeftBottom) || y > 0.5
+		x := ebiten.StandardGamepadAxisValue(id, ebiten.StandardGamepadAxisLeftStickHorizontal)
+		left = left || b(ebiten.StandardGamepadButtonLeftLeft) || x < -0.5
+		right = right || b(ebiten.StandardGamepadButtonLeftRight) || x > 0.5
 		pad[0] = pad[0] || b(ebiten.StandardGamepadButtonRightBottom) || b(ebiten.StandardGamepadButtonCenterRight)
 		pad[1] = pad[1] || b(ebiten.StandardGamepadButtonRightLeft)
 		pad[2] = pad[2] || b(ebiten.StandardGamepadButtonRightRight)
 		pad[3] = pad[3] || b(ebiten.StandardGamepadButtonRightTop)
 		pad[4] = pad[4] || b(ebiten.StandardGamepadButtonFrontTopLeft)
+		pad[5] = pad[5] || b(ebiten.StandardGamepadButtonCenterLeft)
 	}
 	edge := func(i int) bool { return pad[i] && !n.prev[i] }
 	s := navState{
@@ -50,6 +57,9 @@ func (n *nav) poll() navState {
 		music:   jp(ebiten.KeyM) || edge(4),
 		louder:  jp(ebiten.KeyEqual) || jp(ebiten.KeyNumpadAdd),
 		quieter: jp(ebiten.KeyMinus) || jp(ebiten.KeyNumpadSubtract),
+		left:    n.repeat(2, left),
+		right:   n.repeat(3, right),
+		options: jp(ebiten.KeyTab) || jp(ebiten.KeyF1) || edge(5),
 	}
 	n.prev = pad
 	return s
@@ -57,7 +67,7 @@ func (n *nav) poll() navState {
 
 // held marks every gamepad button as already down, so a button still held
 // when a game ends doesn't act in the menu.
-func (n *nav) swallow() { n.prev = [5]bool{true, true, true, true, true} }
+func (n *nav) swallow() { n.prev = [6]bool{true, true, true, true, true, true} }
 
 // repeat fires on the first frame, then after 18 frames every 5.
 func (n *nav) repeat(i int, on bool) bool {

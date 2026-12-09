@@ -16,11 +16,11 @@ require github.com/hajimehoshi/ebiten/v2 v2.8.8
 require (
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209032229-a5f91ef00660
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7
-	github.com/darkuni/kicker-arcade-recomp v0.0.0-20261209150259-bb688dc6f1ca
+	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261209204628-ff4e186f858f
 	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326
-	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209191026-b584d0c70a78
-	github.com/darkuni/pooyan-arcade-recomp v0.0.0-20261209150253-d02ef6cf06b0
-	github.com/darkuni/scramble-arcade-recomp v0.0.0-20261209150257-8ce3462d92c9
+	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209204627-31fd3784867d
+	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261209204627-875a03fb8590
+	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261209204628-4df0e4aa7b02
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209034705-abc8f8acdb14
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209032231-fd89d64a9740
