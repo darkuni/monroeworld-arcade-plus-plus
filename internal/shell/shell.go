@@ -78,6 +78,7 @@ type Shell struct {
 	prev    *preview
 	scroll  float64 // list scroll, px
 	rows    []listRow
+	set     Settings
 }
 
 // listRow is a section header (game < 0) or a game, at y in list space.
@@ -97,7 +98,7 @@ func New() *Shell {
 	if err != nil {
 		log.Fatal(err)
 	}
-	s := &Shell{ctx: audio.NewContext(SampleRate), pixel: pix, sans: sans, prev: newPreview()}
+	s := &Shell{ctx: audio.NewContext(SampleRate), pixel: pix, sans: sans, prev: newPreview(), set: LoadSettings()}
 	s.scanROMs()
 	y := 0.0
 	sec := Section(-1)
@@ -124,8 +125,21 @@ func (s *Shell) scanROMs() {
 	}
 }
 
+// Fullscreen is the saved full-screen setting, for the window at start-up.
+func (s *Shell) Fullscreen() bool { return s.set.Fullscreen }
+
+// keepFullscreen saves the full-screen state whenever it changes, whoever
+// changed it (the menu, or a game's own F11 or settings menu).
+func (s *Shell) keepFullscreen() {
+	if fs := ebiten.IsFullscreen(); fs != s.set.Fullscreen {
+		s.set.Fullscreen = fs
+		s.set.save()
+	}
+}
+
 func (s *Shell) Update() error {
 	s.frames++
+	defer s.keepFullscreen()
 	if s.running != nil {
 		if s.confirm {
 			// the game is paused under the prompt
@@ -136,6 +150,7 @@ func (s *Shell) Update() error {
 				s.running = nil
 				s.confirm = false
 				s.nav.swallow()
+				ebiten.SetCursorMode(ebiten.CursorModeVisible)
 			case no:
 				s.confirm = false
 			}
@@ -150,9 +165,6 @@ func (s *Shell) Update() error {
 		}
 		return err
 	}
-	if inpututil.IsKeyJustPressed(ebiten.KeyF11) {
-		ebiten.SetFullscreen(!ebiten.IsFullscreen())
-	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyF5) {
 		s.scanROMs()
 		s.prev.forget()
@@ -166,6 +178,14 @@ func (s *Shell) Update() error {
 		s.sel = (s.sel + 1) % len(Games)
 	}
 	s.mouse()
+	if in.fullscreen {
+		ebiten.SetFullscreen(!ebiten.IsFullscreen())
+		if ebiten.IsFullscreen() {
+			s.say("FULL SCREEN: ON")
+		} else {
+			s.say("FULL SCREEN: OFF")
+		}
+	}
 	if in.quit {
 		return ebiten.Termination
 	}
@@ -336,13 +356,13 @@ func (s *Shell) drawAside(dst *ebiten.Image) {
 	}
 	x := 26.0
 	face := &text.GoTextFace{Source: s.sans, Size: 15}
-	for _, h := range [][2]string{{"A", "Play"}, {"X", "Original"}, {"B", "Quit"}} {
+	for _, h := range [][2]string{{"A", "Play"}, {"X", "Original"}, {"Y", "Full screen"}, {"B", "Quit"}} {
 		s.text(dst, s.sans, h[0], x, H-footH+12, 15, colYellow, text.AlignStart)
 		w, _ := text.Measure(h[0], face, 0)
 		x += w + 7
 		s.text(dst, s.sans, h[1], x, H-footH+12, 15, colDim, text.AlignStart)
 		w, _ = text.Measure(h[1], face, 0)
-		x += w + 26
+		x += w + 20
 	}
 }
 

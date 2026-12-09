@@ -7,14 +7,14 @@ import (
 
 // navState is one frame of menu input, keyboard and every gamepad merged.
 type navState struct {
-	up, down, play, original, quit bool
+	up, down, play, original, quit, fullscreen bool
 }
 
 // nav turns held directions into presses with key repeat, and buttons into
 // one-frame presses.
 type nav struct {
 	held [2]int
-	prev [3]bool // gamepad play, original, quit last frame
+	prev [4]bool // gamepad play, original, quit, full screen last frame
 }
 
 func (n *nav) poll() navState {
@@ -22,7 +22,7 @@ func (n *nav) poll() navState {
 	jp := inpututil.IsKeyJustPressed
 	up := k(ebiten.KeyUp) || k(ebiten.KeyW)
 	down := k(ebiten.KeyDown) || k(ebiten.KeyS)
-	var pad [3]bool
+	var pad [4]bool
 	for _, id := range ebiten.AppendGamepadIDs(nil) {
 		if !ebiten.IsStandardGamepadLayoutAvailable(id) {
 			continue
@@ -34,14 +34,17 @@ func (n *nav) poll() navState {
 		pad[0] = pad[0] || b(ebiten.StandardGamepadButtonRightBottom) || b(ebiten.StandardGamepadButtonCenterRight)
 		pad[1] = pad[1] || b(ebiten.StandardGamepadButtonRightLeft)
 		pad[2] = pad[2] || b(ebiten.StandardGamepadButtonRightRight)
+		pad[3] = pad[3] || b(ebiten.StandardGamepadButtonRightTop)
 	}
 	edge := func(i int) bool { return pad[i] && !n.prev[i] }
 	s := navState{
 		up:       n.repeat(0, up),
 		down:     n.repeat(1, down),
-		play:     jp(ebiten.KeyEnter) || jp(ebiten.KeySpace) || jp(ebiten.KeyZ) || edge(0),
+		play:     (jp(ebiten.KeyEnter) && !ebiten.IsKeyPressed(ebiten.KeyAlt)) || jp(ebiten.KeySpace) || jp(ebiten.KeyZ) || edge(0),
 		original: jp(ebiten.KeyO) || edge(1),
 		quit:     jp(ebiten.KeyEscape) || edge(2),
+		fullscreen: jp(ebiten.KeyF11) || (jp(ebiten.KeyEnter) && ebiten.IsKeyPressed(ebiten.KeyAlt)) ||
+			edge(3),
 	}
 	n.prev = pad
 	return s
@@ -49,7 +52,7 @@ func (n *nav) poll() navState {
 
 // held marks every gamepad button as already down, so a button still held
 // when a game ends doesn't act in the menu.
-func (n *nav) swallow() { n.prev = [3]bool{true, true, true} }
+func (n *nav) swallow() { n.prev = [4]bool{true, true, true, true} }
 
 // repeat fires on the first frame, then after 18 frames every 5.
 func (n *nav) repeat(i int, on bool) bool {

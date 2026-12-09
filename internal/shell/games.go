@@ -7,7 +7,10 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/audio"
 
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
+	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
 	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
+	startrek "github.com/darkuni/star-trek-arcade-recomp/cabinet"
+	starwars "github.com/darkuni/starwars-arcade-recomp/cabinet"
 	timepilot "github.com/darkuni/time-pilot-arcade-landscape-recomp/cabinet"
 	zookeeper "github.com/darkuni/zookeeper-arcade-landscape/cabinet"
 )
@@ -87,11 +90,20 @@ var Games = []Entry{
 		}},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
-		ROMZip: "gyruss.zip", Section: Raster},
+		ROMZip: "gyruss.zip", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return gyruss.New(gyruss.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		}},
 	{Name: "STAR TREK", Year: "1982", Maker: "Sega", Genre: "Space combat", Players: "1",
 		Controls: "Spinner, 4 buttons", Display: "Color vector", Plus: "True-luminance vector look",
-		ROMZip: "startrek.zip", Section: Vector},
+		ROMZip: "startrek.zip", Section: Vector,
+		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
+			return startrek.New(startrek.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
+		}},
 	{Name: "STAR WARS", Year: "1983", Maker: "Atari", Genre: "Rail shooter", Players: "1",
 		Controls: "Flight yoke", Display: "Color vector", Plus: "True-luminance vector look",
-		ROMZip: "starwars.zip", Section: Vector},
+		ROMZip: "starwars.zip", Section: Vector,
+		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
+			return starwars.New(starwars.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
+		}},
 }

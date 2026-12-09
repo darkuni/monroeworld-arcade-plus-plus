@@ -36,11 +36,14 @@ Make the video from any capture with ffmpeg:
 ## Controls
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to
-play the original (no extras), Esc or B to quit, F11 full screen, F5 rescan.
+play the original (no extras), F11 / Alt+Enter or Y for full screen, Esc or B
+to quit, F5 rescan. Full screen is remembered, and applies to every game: a
+game's own full-screen switch changes it too.
 In a game, Esc (or holding Select + Start) ends the game in progress and goes
 back to its title screen; on the title screen it asks "Return to menu?"
-(A / Enter yes, B / Esc no). Each game's own controls are unchanged from its
-standalone release.
+(A / Enter yes, B / Esc no). Star Wars and Star Trek keep Esc for their
+settings menu, which offers END GAME (back to the title screen) and EXIT TO
+ARCADE++. Each game's own controls are unchanged from its standalone release.
 
 ## Building
 

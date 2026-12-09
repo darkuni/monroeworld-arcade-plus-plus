@@ -15,7 +15,10 @@ require github.com/hajimehoshi/ebiten/v2 v2.8.8
 
 require (
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209032229-a5f91ef00660
+	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209034523-9dd667abccb7
 	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209032233-3dcdf627a326
+	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
+	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209034705-abc8f8acdb14
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209032231-fd89d64a9740
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )

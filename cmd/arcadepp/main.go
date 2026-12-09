@@ -17,7 +17,9 @@ func main() {
 	ebiten.SetWindowSize(shell.W, shell.H)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	ebiten.SetTPS(60)
-	if err := ebiten.RunGame(shell.New()); err != nil {
+	s := shell.New()
+	ebiten.SetFullscreen(s.Fullscreen())
+	if err := ebiten.RunGame(s); err != nil {
 		log.Fatal(err)
 	}
 }
