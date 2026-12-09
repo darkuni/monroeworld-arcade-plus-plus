@@ -1,0 +1,5 @@
+*.exe
+/MonroeWorld-Arcade-PlusPlus
+/roms/
+/dist/
+*.zip
