@@ -171,6 +171,13 @@ func (s *Shell) Update() error {
 			}
 			return nil
 		}
+		if leaveCombo() {
+			// Select + Start on a pad: the same "return to menu?" as Esc
+			// (checked before the game runs, so it never sees that Start)
+			s.confirm = true
+			s.nav.swallow()
+			return nil
+		}
 		err := s.running.Update()
 		if err == ebiten.Termination {
 			// Esc on the game's title screen: ask before leaving it

@@ -97,3 +97,18 @@ func (n *nav) confirmInput() (yes, no bool) {
 	n.prev[0], n.prev[2] = a, b
 	return
 }
+
+// leaveCombo reports Select held with Start just pressed on any pad: the
+// pad's way back to the menu from inside a game.
+func leaveCombo() bool {
+	for _, id := range ebiten.AppendGamepadIDs(nil) {
+		if !ebiten.IsStandardGamepadLayoutAvailable(id) {
+			continue
+		}
+		if ebiten.IsStandardGamepadButtonPressed(id, ebiten.StandardGamepadButtonCenterLeft) &&
+			inpututil.IsStandardGamepadButtonJustPressed(id, ebiten.StandardGamepadButtonCenterRight) {
+			return true
+		}
+	}
+	return false
+}

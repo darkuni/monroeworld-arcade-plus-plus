@@ -61,7 +61,8 @@ the program replaces it.
 
 Menu: up/down (or the mouse wheel) to choose, Enter or A to play, O or X to
 play the original (no extras), F11 / Alt+Enter or Y for full screen, Esc or B
-to quit, F5 rescan, Tab or Select for Options. Full screen is remembered, and applies to every game: a
+to quit, F5 rescan, Tab or Select for Options. In a game, hold Select and
+press Start to get back to the menu. Full screen is remembered, and applies to every game: a
 game's own full-screen switch changes it too.
 In a game, Esc (or holding Select + Start) ends the game in progress and goes
 back to its title screen; on the title screen it asks "Return to menu?"
