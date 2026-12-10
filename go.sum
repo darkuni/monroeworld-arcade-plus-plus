@@ -20,6 +20,8 @@ github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209222204-e6
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209222204-e65f95485157/go.mod h1:2onU5eQZSQDZkhPPj+m2GyIutcK1f9ij0sYsQnaJ8Yk=
 github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209233618-9f8432a873a5 h1:Ep2cnYgVOH80/WP+94o5JlCaEM90PsFxOfhDkxI92Lg=
 github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261209233618-9f8432a873a5/go.mod h1:13qgWN4Au9/GRYbExnwYXPx2nv3bKTNUA/ubRSwUQjw=
+github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360 h1:BkPq9iWpuIoPej6iT6sbNmCHEEBpgGVgslDsSA8EiOs=
+github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360/go.mod h1:13qgWN4Au9/GRYbExnwYXPx2nv3bKTNUA/ubRSwUQjw=
 github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 h1:Gk1XUEttOk0/hb6Tq3WkmutWa0ZLhNn/6fc6XZpM7tM=
 github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325/go.mod h1:ulhSQcbPioQrallSuIzF8l1NKQoD7xmMZc5NxzibUMY=
 github.com/ebitengine/hideconsole v1.0.0 h1:5J4U0kXF+pv/DhiXt5/lTz0eO5ogJ1iXb8Yj1yReDqE=
