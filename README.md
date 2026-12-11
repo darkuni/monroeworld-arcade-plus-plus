@@ -73,9 +73,19 @@ ARCADE++. Each game's own controls are unchanged from its standalone release.
 ## Options
 
 Tab or the pad's Select opens Options: full screen, menu music and its volume,
-achievements on or off, and reset achievements (one game or all of them;
-press A twice). The RetroAchievements sign-in is there but grayed out: it goes
+achievements on or off, reset achievements and reset high scores (one game
+or all of them; press A twice). The RetroAchievements sign-in is there but grayed out: it goes
 live once these ports have official sets on RetroAchievements.
+
+## High scores
+
+Every game keeps its high-score table between sessions. Zoo Keeper and Star
+Wars save their battery-backed RAM, as the real boards did. The others save
+the table MAME's hiscore.dat names for them, in
+`%AppData%\monroeworld-arcadepp\hiscores` (Windows) or
+`~/.config/monroeworld-arcadepp/hiscores` (Linux / SteamOS). The standalone
+builds share the same files. Options > Reset high scores puts one game, or
+all of them, back to the factory table.
 
 ## Achievements
 

@@ -61,6 +61,9 @@ type Entry struct {
 	// its set (nil until the port has one).
 	AchGame      string
 	Achievements func() []Achievement
+	// HiGame names the game's saved high-score table (hiscores/<HiGame>.hi);
+	// empty for games that keep theirs in battery RAM instead.
+	HiGame string
 }
 
 // ROMSets is every set name the game can use, main one first.
@@ -74,14 +77,14 @@ func (e Entry) MediaName() string { return strings.TrimSuffix(e.ROMZip, ".zip") 
 var Games = []Entry{
 	{Name: "TIME PILOT+", Year: "1982", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Side-panel stats, records, DIP switches",
-		ROMZip: "timeplt.zip", Section: Raster,
+		ROMZip: "timeplt.zip", HiGame: "timeplt", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return timepilot.New(timepilot.Options{ROMPath: roms[0], Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: timepilot.AchievementGame, Achievements: func() []Achievement { return achDefs(timepilot.Achievements()) }},
 	{Name: "BURGER TIME+", Year: "1982", Maker: "Data East", Genre: "Platform", Players: "1-2 alternating",
 		Controls: "4-way joystick, pepper", Display: "Raster, widescreen", Plus: "Enemy tally, burger progress, best drop",
-		ROMZip: "btime.zip", ROMAlt: []string{"btimem.zip"}, Section: Raster,
+		ROMZip: "btime.zip", HiGame: "btime", ROMAlt: []string{"btimem.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return burgertime.New(burgertime.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
@@ -95,49 +98,49 @@ var Games = []Entry{
 		AchGame: zookeeper.AchievementGame, Achievements: func() []Achievement { return achDefs(zookeeper.Achievements()) }},
 	{Name: "MR. DO!+", Year: "1982", Maker: "Universal", Genre: "Maze", Players: "1-2 alternating",
 		Controls: "4-way joystick, 1 button", Display: "Raster, widescreen", Plus: "On-screen DIP switches, both secrets",
-		ROMZip: "mrdo.zip", ROMAlt: []string{"mrdobl.zip"}, Section: Raster,
+		ROMZip: "mrdo.zip", HiGame: "mrdo", ROMAlt: []string{"mrdobl.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return mrdo.New(mrdo.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: mrdo.AchievementGame, Achievements: func() []Achievement { return achDefs(mrdo.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
-		ROMZip: "gyruss.zip", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
+		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return gyruss.New(gyruss.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: gyruss.AchievementGame, Achievements: func() []Achievement { return achDefs(gyruss.Achievements()) }},
 	{Name: "PHOENIX+", Year: "1980", Maker: "Amstar / Centuri", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "2-way joystick, fire, shield", Display: "Raster, widescreen", Plus: "Component-level sound board, stats",
-		ROMZip: "phoenix.zip", Section: Raster,
+		ROMZip: "phoenix.zip", HiGame: "phoenix", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return phoenix.New(phoenix.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: phoenix.AchievementGame, Achievements: func() []Achievement { return achDefs(phoenix.Achievements()) }},
 	{Name: "SCRAMBLE+", Year: "1981", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, laser, bomb", Display: "Raster, widescreen", Plus: "Lasers, bombs, targets, hit rate",
-		ROMZip: "scramble.zip", Section: Raster,
+		ROMZip: "scramble.zip", HiGame: "scramble", Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return scramble.New(scramble.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: scramble.AchievementGame, Achievements: func() []Achievement { return achDefs(scramble.Achievements()) }},
 	{Name: "POOYAN+", Year: "1982", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "2-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Arrows, wolves, accuracy",
-		ROMZip: "pooyan.zip", ROMAlt: []string{"pooyans.zip"}, Section: Raster,
+		ROMZip: "pooyan.zip", HiGame: "pooyan", ROMAlt: []string{"pooyans.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return pooyan.New(pooyan.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: pooyan.AchievementGame, Achievements: func() []Achievement { return achDefs(pooyan.Achievements()) }},
 	{Name: "KICKER+", Year: "1985", Maker: "Konami", Genre: "Beat 'em up", Players: "1-2 alternating",
 		Controls: "4-way joystick, kick, jump", Display: "Raster, widescreen", Plus: "Kicks, foes beaten, hit rate",
-		ROMZip: "kicker.zip", ROMAlt: []string{"shaolins.zip"}, Section: Raster,
+		ROMZip: "kicker.zip", HiGame: "kicker", ROMAlt: []string{"shaolins.zip"}, Section: Raster,
 		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
 			return kicker.New(kicker.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: kicker.AchievementGame, Achievements: func() []Achievement { return achDefs(kicker.Achievements()) }},
 	{Name: "STAR TREK", Year: "1982", Maker: "Sega", Genre: "Space combat", Players: "1",
 		Controls: "Spinner, 4 buttons", Display: "Color vector", Plus: "True-luminance vector look",
-		ROMZip: "startrek.zip", Section: Vector,
+		ROMZip: "startrek.zip", HiGame: "startrek", Section: Vector,
 		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
 			return startrek.New(startrek.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
 		}},

@@ -14,15 +14,15 @@ replace golang.org/x/text => github.com/golang/text v0.18.0
 require github.com/hajimehoshi/ebiten/v2 v2.8.8
 
 require (
-	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261209222205-f736d8588e20
-	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261209222205-ae5c3d3b9e7e
-	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261209222204-904e86797316
-	github.com/darkuni/mrdo-arcade v1.0.3-0.20261209222204-d36c00a18518
-	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261209222204-ca91ecb33663
-	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261209222204-cdf29a5b3a02
-	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261209222204-bbcbfddb5618
-	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261209034753-8852d1ba39b9
-	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261209222204-776ce6ac816e
+	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209
+	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0
+	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5
+	github.com/darkuni/mrdo-arcade v1.0.3-0.20261211004418-d399e373f783
+	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261211004411-4f701ddd606a
+	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261211004422-19c44f850bbc
+	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424
+	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e
+	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )
@@ -34,7 +34,7 @@ require (
 )
 
 require (
-	github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261209222204-e65f95485157
+	github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261211004413-3d6fe9035ef6
 	github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 // indirect
 	github.com/ebitengine/hideconsole v1.0.0 // indirect
 	github.com/ebitengine/oto/v3 v3.3.3 // indirect

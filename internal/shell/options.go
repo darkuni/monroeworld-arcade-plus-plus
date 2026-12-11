@@ -3,6 +3,8 @@ package shell
 import (
 	"fmt"
 	"image/color"
+	"os"
+	"path/filepath"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
@@ -16,6 +18,7 @@ const (
 	optVolume
 	optAchievements
 	optReset
+	optResetHi
 	optBack
 	optRows
 )
@@ -28,6 +31,40 @@ type options struct {
 	armT    int
 	flashT  int
 	flashOn int
+	// the same for the high-score reset row
+	hiReset  int
+	hiArm    bool
+	hiArmT   int
+	hiFlashT int
+}
+
+// hiChoices is every game whose high scores are saved in a file, then -1.
+func hiChoices() []int {
+	var c []int
+	for i, g := range Games {
+		if g.HiGame != "" {
+			c = append(c, i)
+		}
+	}
+	return append(c, -1)
+}
+
+// resetHiscores deletes the saved table(s): the game is back to its own
+// defaults the next time it starts.
+func resetHiscores(i int) {
+	for k, g := range Games {
+		if g.HiGame != "" && (i < 0 || i == k) {
+			os.Remove(hiscorePath(g.HiGame))
+		}
+	}
+}
+
+func hiscorePath(game string) string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = "."
+	}
+	return filepath.Join(dir, "monroeworld-arcadepp", "hiscores", game+".hi")
 }
 
 // resetChoices is every game with a set, then -1 for all of them.
@@ -42,9 +79,12 @@ func resetChoices() []int {
 }
 
 func (s *Shell) openOptions() {
-	s.opts = &options{reset: -1}
+	s.opts = &options{reset: -1, hiReset: -1}
 	if Games[s.sel].Achievements != nil {
 		s.opts.reset = s.sel
+	}
+	if Games[s.sel].HiGame != "" {
+		s.opts.hiReset = s.sel
 	}
 	s.ach = loadAch()
 }
@@ -60,6 +100,14 @@ func (s *Shell) updateOptions(in navState) {
 	if o.flashT > 0 {
 		o.flashT--
 	}
+	if o.hiArmT > 0 {
+		if o.hiArmT--; o.hiArmT == 0 {
+			o.hiArm = false
+		}
+	}
+	if o.hiFlashT > 0 {
+		o.hiFlashT--
+	}
 	if in.quit || in.options || (in.play && o.row == optBack) {
 		s.opts = nil
 		s.nav.swallow()
@@ -67,11 +115,11 @@ func (s *Shell) updateOptions(in navState) {
 	}
 	if in.up {
 		o.row = (o.row + optRows - 1) % optRows
-		o.arm = false
+		o.arm, o.hiArm = false, false
 	}
 	if in.down {
 		o.row = (o.row + 1) % optRows
-		o.arm = false
+		o.arm, o.hiArm = false, false
 	}
 	step := 0
 	switch {
@@ -130,6 +178,27 @@ func (s *Shell) updateOptions(in navState) {
 			s.ach = loadAch()
 			o.flashT, o.flashOn = 180, o.reset
 		}
+	case optResetHi:
+		if step != 0 {
+			c := hiChoices()
+			k := 0
+			for i, v := range c {
+				if v == o.hiReset {
+					k = i
+				}
+			}
+			o.hiReset = c[(k+step+len(c))%len(c)]
+			o.hiArm = false
+		}
+		if in.play {
+			if !o.hiArm {
+				o.hiArm, o.hiArmT = true, 300
+				break
+			}
+			o.hiArm = false
+			resetHiscores(o.hiReset)
+			o.hiFlashT = 180
+		}
 	}
 	if step != 0 || in.up || in.down {
 		s.moveSfx.Rewind()
@@ -164,20 +233,32 @@ func (s *Shell) drawOptions(dst *ebiten.Image) {
 	case o.flashT > 0:
 		resetHint = "Done"
 	}
+	hiName := "ALL GAMES"
+	if o.hiReset >= 0 {
+		hiName = Games[o.hiReset].Name
+	}
+	hiHint := "A: reset"
+	switch {
+	case o.hiArm:
+		hiHint = "A again: erase for good"
+	case o.hiFlashT > 0:
+		hiHint = "Done"
+	}
 	rows := []struct{ label, value, hint string }{
 		{"Full screen", onOff(ebiten.IsFullscreen()), ""},
 		{"Menu music", onOff(!s.set.NoMusic), ""},
 		{"Music volume", fmt.Sprintf("%d%%", int(s.set.musicLevel()*100+0.5)), ""},
 		{"Achievements", onOff(!s.ach.Disabled), "Off: games don't award anything"},
 		{"Reset achievements", resetName, resetHint},
+		{"Reset high scores", hiName, hiHint},
 		{"Back", "", ""},
 	}
 	y := y0 + 84
 	for i, r := range rows {
 		sel := i == o.row
 		if sel {
-			rect(dst, x0+16, y-8, w-32, 44, colSelRow)
-			rect(dst, x0+16, y-8, 4, 44, colYellow)
+			rect(dst, x0+16, y-8, w-32, 40, colSelRow)
+			rect(dst, x0+16, y-8, 4, 40, colYellow)
 		}
 		c := color.Color(colText)
 		if sel {
@@ -194,14 +275,14 @@ func (s *Shell) drawOptions(dst *ebiten.Image) {
 		}
 		if r.hint != "" {
 			hc := color.Color(colDim)
-			if i == optReset && o.arm {
+			if i == optReset && o.arm || i == optResetHi && o.hiArm {
 				hc = colRed
-			} else if i == optReset && o.flashT > 0 {
+			} else if i == optReset && o.flashT > 0 || i == optResetHi && o.hiFlashT > 0 {
 				hc = colGreen
 			}
 			s.text(dst, s.sans, r.hint, x0+w-36, y+2, 14, hc, text.AlignEnd)
 		}
-		y += 50
+		y += 46
 	}
 
 	// RetroAchievements: laid out, not live yet
