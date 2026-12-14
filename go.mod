@@ -23,6 +23,7 @@ require (
 	github.com/darkuni/mrdo-arcade v1.0.3-0.20261211004418-d399e373f783
 	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261211004411-4f701ddd606a
 	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261211004422-19c44f850bbc
+	github.com/darkuni/satans-hollow-arcade-recomp v0.0.0-20261214205957-4821b6acbb6e
 	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9

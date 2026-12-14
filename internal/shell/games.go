@@ -6,15 +6,16 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/audio"
 
-	brubber "github.com/darkuni/burnin-rubber-arcade-recomp/cabinet"
-	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
 	bwidow "github.com/darkuni/blackwidow-arcade-recomp/cabinet"
+	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
+	brubber "github.com/darkuni/burnin-rubber-arcade-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
 	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
 	ladybug "github.com/darkuni/ladybug-arcade-recomp/cabinet"
 	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
 	phoenix "github.com/darkuni/phoenix-arcade-recomp/cabinet"
 	pooyan "github.com/darkuni/pooyan-arcade-recomp/cabinet"
+	shollow "github.com/darkuni/satans-hollow-arcade-recomp/cabinet"
 	scramble "github.com/darkuni/scramble-arcade-recomp/cabinet"
 	startrek "github.com/darkuni/star-trek-arcade-recomp/cabinet"
 	starwars "github.com/darkuni/starwars-arcade-recomp/cabinet"
@@ -121,6 +122,13 @@ var Games = []Entry{
 			return brubber.New(brubber.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: brubber.AchievementGame, Achievements: func() []Achievement { return achDefs(brubber.Achievements()) }},
+	{Name: "SATAN'S HOLLOW+", Year: "1981", Maker: "Bally Midway", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "2-way joystick, fire, shield", Display: "Raster, widescreen", Plus: "Kills, kill points, bases, stats",
+		ROMZip: "shollow.zip", HiGame: "shollow", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return shollow.New(shollow.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		},
+		AchGame: shollow.AchievementGame, Achievements: func() []Achievement { return achDefs(shollow.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
