@@ -4,6 +4,8 @@ github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0 h
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0/go.mod h1:0qqGwNlpms294fZ2RLyEYeALKb5cZoYGSqkm4jZNbqk=
 github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5 h1:sX2zLTCciHHVr1nOl0BcGMBm+vqQ2vsfGjZbJ9p68jc=
 github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5/go.mod h1:mqguatcCYOnog4qHkfZC3vaeVYT0m+X/Le7/cqj5Epo=
+github.com/darkuni/ladybug-arcade-recomp v0.0.0-20261214191413-8ed1ba15cee9 h1:eg3LxUQSPSXvHdpEcRxcxhd78/KbIq+73xoAG8S7ZEo=
+github.com/darkuni/ladybug-arcade-recomp v0.0.0-20261214191413-8ed1ba15cee9/go.mod h1:ODUjifgKyqhiYtkvW8Dt5taHdB4rBiuWFNoALO6mt9E=
 github.com/darkuni/mrdo-arcade v1.0.3-0.20261211004418-d399e373f783 h1:7VRKyfpwjqBAWw/dZD49R2pq1CQVydbAhRiq5iq/sus=
 github.com/darkuni/mrdo-arcade v1.0.3-0.20261211004418-d399e373f783/go.mod h1:TLDqEvm95zXdohDwteitg/XCv/roVyppZpfdIP69qec=
 github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261211004411-4f701ddd606a h1:GQtvKM45YJbBi1bUN1aCawVj1zNBNQdV5oTC3LG/PsA=
@@ -16,6 +18,8 @@ github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e 
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e/go.mod h1:m8QUKB05Vi2/08JHRl++H+nbBunjSuNDcVDlGYNiuHA=
 github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9 h1:5bT8RgsN6p8YQHuFy1d0F81zpPBbtm+vDgdv9zeKGSE=
 github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9/go.mod h1:m4PND3glLIyndKYinDg0FngfDNHsY03JN5Sra5h7iZs=
+github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04 h1:lSDl7gS0ObGcvA5pPpr6Qvq94E9K+Z5rRtkJP6dKlNA=
+github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04/go.mod h1:N+xPJUuZzr3yMFXt0209YilDCEUFukbt62jVKwFcnAQ=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261211004413-3d6fe9035ef6 h1:sSQVK5PDgdY9zfsdo1Gx+tG3BoCqq3Di5hAmcJhHJds=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261211004413-3d6fe9035ef6/go.mod h1:2onU5eQZSQDZkhPPj+m2GyIutcK1f9ij0sYsQnaJ8Yk=
 github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360 h1:BkPq9iWpuIoPej6iT6sbNmCHEEBpgGVgslDsSA8EiOs=

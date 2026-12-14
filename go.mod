@@ -17,12 +17,14 @@ require (
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0
 	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5
+	github.com/darkuni/ladybug-arcade-recomp v0.0.0-20261214191413-8ed1ba15cee9
 	github.com/darkuni/mrdo-arcade v1.0.3-0.20261211004418-d399e373f783
 	github.com/darkuni/phoenix-arcade-recomp v1.0.1-0.20261211004411-4f701ddd606a
 	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261211004422-19c44f850bbc
 	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9
+	github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )

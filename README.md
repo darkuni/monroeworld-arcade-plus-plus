@@ -9,8 +9,9 @@ switch back to the original.
 | --- | --- |
 | Time Pilot+ (Konami, 1982) | Star Trek (Sega, 1982) |
 | Burger Time+ (Data East, 1982) | Star Wars (Atari, 1983) |
-| Zoo Keeper+ (Taito, 1982) | |
+| Zoo Keeper+ (Taito, 1982) | Tac/Scan (Sega, 1982) |
 | Mr. Do!+ (Universal, 1982) | |
+| Lady Bug+ (Universal, 1981) | |
 | Gyruss++ (Konami, 1983) | |
 | Phoenix+ (Amstar / Centuri, 1980) | |
 | Scramble+ (Konami, 1981) | |
@@ -21,9 +22,9 @@ switch back to the original.
 
 No manufacturer data is included. Put your own MAME ROM zips in a `roms`
 folder next to the program: `timeplt.zip`, `btime.zip` and/or `btimem.zip`,
-`zookeep.zip`, `mrdo.zip`, `gyruss.zip`, `phoenix.zip`, `scramble.zip`,
+`zookeep.zip`, `mrdo.zip`, `ladybug.zip`, `gyruss.zip`, `phoenix.zip`, `scramble.zip`,
 `pooyan.zip`, `kicker.zip` (or `shaolins.zip`), `startrek.zip`,
-`starwars.zip`.
+`starwars.zip`, `tacscan.zip`.
 Press F5 in the menu to rescan.
 
 ## Screenshots and videos
@@ -89,12 +90,12 @@ all of them, back to the factory table.
 
 ## Achievements
 
-Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Gyruss++, Phoenix+,
+Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Lady Bug+, Gyruss++, Phoenix+,
 Scramble+, Pooyan+, Kicker+ and Star Wars have achievement sets, listed beside the preview in the
 menu with what's earned and the points. Where RetroAchievements has a set for
 the arcade game (Time Pilot, BurgerTime, Mr. Do!, Gyruss, Phoenix, Pooyan,
 Star Wars), ours is that set: the same achievements, points and rules, built
-from the set's code notes. Scramble, Kicker and Zoo Keeper have sets of
+from the set's code notes. Scramble, Kicker, Zoo Keeper and Lady Bug have sets of
 our own. Star Trek is next. A pop-up and chime mark each unlock.
 
 Progress is one file, shared by Arcade++ and the standalone builds, in

@@ -9,12 +9,14 @@ import (
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
 	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
+	ladybug "github.com/darkuni/ladybug-arcade-recomp/cabinet"
 	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
 	phoenix "github.com/darkuni/phoenix-arcade-recomp/cabinet"
 	pooyan "github.com/darkuni/pooyan-arcade-recomp/cabinet"
 	scramble "github.com/darkuni/scramble-arcade-recomp/cabinet"
 	startrek "github.com/darkuni/star-trek-arcade-recomp/cabinet"
 	starwars "github.com/darkuni/starwars-arcade-recomp/cabinet"
+	tacscan "github.com/darkuni/tacscan-arcade-recomp/cabinet"
 	timepilot "github.com/darkuni/time-pilot-arcade-landscape-recomp/cabinet"
 	zookeeper "github.com/darkuni/zookeeper-arcade-landscape/cabinet"
 )
@@ -103,6 +105,13 @@ var Games = []Entry{
 			return mrdo.New(mrdo.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: mrdo.AchievementGame, Achievements: func() []Achievement { return achDefs(mrdo.Achievements()) }},
+	{Name: "LADY BUG+", Year: "1981", Maker: "Universal", Genre: "Maze", Players: "1-2 alternating",
+		Controls: "4-way joystick", Display: "Raster, widescreen", Plus: "Flowers, hearts, letters, multipliers",
+		ROMZip: "ladybug.zip", HiGame: "ladybug", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return ladybug.New(ladybug.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		},
+		AchGame: ladybug.AchievementGame, Achievements: func() []Achievement { return achDefs(ladybug.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,
@@ -143,6 +152,12 @@ var Games = []Entry{
 		ROMZip: "startrek.zip", HiGame: "startrek", Section: Vector,
 		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
 			return startrek.New(startrek.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
+		}},
+	{Name: "TAC/SCAN", Year: "1982", Maker: "Sega", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "Spinner, 2 buttons", Display: "Color vector", Plus: "True-luminance vector look",
+		ROMZip: "tacscan.zip", HiGame: "tacscan", Section: Vector,
+		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
+			return tacscan.New(tacscan.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
 		}},
 	{Name: "STAR WARS", Year: "1983", Maker: "Atari", Genre: "Rail shooter", Players: "1",
 		Controls: "Flight yoke", Display: "Color vector", Plus: "True-luminance vector look",
