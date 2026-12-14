@@ -20,6 +20,8 @@ github.com/darkuni/satans-hollow-arcade-recomp v0.0.0-20261214205957-4821b6acbb6
 github.com/darkuni/satans-hollow-arcade-recomp v0.0.0-20261214205957-4821b6acbb6e/go.mod h1:kXiWgRrUu6DYXvOT9pnyO57NE+OXeXPwuNRO5LdHEfc=
 github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424 h1:0WJcR2AA6FZ7sRMayHVOlsPzzwQmhZNc0ggx2KrrvzI=
 github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424/go.mod h1:vYHWdFzQPA5CUgtrmuL0A+mt0cZuPas7NM4lQH8E+/k=
+github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214213701-b62c708b81d1 h1:28EJJcZ18tQ4K3sEkActSsp+67ICnaj3+iPvJCLbAr0=
+github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214213701-b62c708b81d1/go.mod h1:KAMsGvdz81kipSSGciFS4l6AEnrWBkHfZEWo67mX0q8=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e h1:puTqujx0qVDC0Ooq4cRdzi6SuWjonCMUO67p/0sXb+k=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e/go.mod h1:m8QUKB05Vi2/08JHRl++H+nbBunjSuNDcVDlGYNiuHA=
 github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9 h1:5bT8RgsN6p8YQHuFy1d0F81zpPBbtm+vDgdv9zeKGSE=

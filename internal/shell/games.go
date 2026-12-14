@@ -17,6 +17,7 @@ import (
 	pooyan "github.com/darkuni/pooyan-arcade-recomp/cabinet"
 	shollow "github.com/darkuni/satans-hollow-arcade-recomp/cabinet"
 	scramble "github.com/darkuni/scramble-arcade-recomp/cabinet"
+	sinistar "github.com/darkuni/sinistar-arcade-recomp/cabinet"
 	startrek "github.com/darkuni/star-trek-arcade-recomp/cabinet"
 	starwars "github.com/darkuni/starwars-arcade-recomp/cabinet"
 	tacscan "github.com/darkuni/tacscan-arcade-recomp/cabinet"
@@ -129,6 +130,13 @@ var Games = []Entry{
 			return shollow.New(shollow.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: shollow.AchievementGame, Achievements: func() []Achievement { return achDefs(shollow.Achievements()) }},
+	{Name: "SINISTAR+", Year: "1982", Maker: "Williams", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "49-way joystick, fire, sinibomb", Display: "Raster, widescreen", Plus: "Speech, scanner in the side bar, stats",
+		ROMZip: "sinistar.zip", HiGame: "sinistar", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return sinistar.New(sinistar.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		},
+		AchGame: sinistar.AchievementGame, Achievements: func() []Achievement { return achDefs(sinistar.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,

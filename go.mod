@@ -25,6 +25,7 @@ require (
 	github.com/darkuni/pooyan-arcade-recomp v1.0.1-0.20261211004422-19c44f850bbc
 	github.com/darkuni/satans-hollow-arcade-recomp v0.0.0-20261214205957-4821b6acbb6e
 	github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424
+	github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214213701-b62c708b81d1
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9
 	github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04
