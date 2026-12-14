@@ -10,6 +10,7 @@ import (
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
 	brubber "github.com/darkuni/burnin-rubber-arcade-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
+	jackal "github.com/darkuni/jackal-arcade-recomp/cabinet"
 	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
 	ladybug "github.com/darkuni/ladybug-arcade-recomp/cabinet"
 	mrdo "github.com/darkuni/mrdo-arcade/cabinet"
@@ -137,6 +138,13 @@ var Games = []Entry{
 			return sinistar.New(sinistar.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: sinistar.AchievementGame, Achievements: func() []Achievement { return achDefs(sinistar.Achievements()) }},
+	{Name: "JACKAL+", Year: "1986", Maker: "Konami", Genre: "Run and gun", Players: "1-2 simultaneous",
+		Controls: "8-way joystick, gun, grenades", Display: "Raster, widescreen", Plus: "POWs, kills, read-outs in the side bars",
+		ROMZip: "jackal.zip", HiGame: "jackal", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return jackal.New(jackal.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		},
+		AchGame: jackal.AchievementGame, Achievements: func() []Achievement { return achDefs(jackal.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,

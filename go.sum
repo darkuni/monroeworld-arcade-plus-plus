@@ -6,6 +6,8 @@ github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea120
 github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea1200/go.mod h1:LZOF7yK1KhZ+gdXVkwnSXZ1l63maj01KSJMnXeN5TLM=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0 h1:co3qkC+iHC1/LbiZQOynDwpFB5/j5wSwF8J2CSYJ8tk=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0/go.mod h1:0qqGwNlpms294fZ2RLyEYeALKb5cZoYGSqkm4jZNbqk=
+github.com/darkuni/jackal-arcade-recomp v0.0.0-20261214215256-1a02197ebbb9 h1:2MBtDYJs1AvUUvVr5hLVBPUHptM1IfsrHaYMETJOVVY=
+github.com/darkuni/jackal-arcade-recomp v0.0.0-20261214215256-1a02197ebbb9/go.mod h1:gpCRx2RJ/lz6lK9RXbkzokhR481CPCTJNyc8ZJEsXzo=
 github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5 h1:sX2zLTCciHHVr1nOl0BcGMBm+vqQ2vsfGjZbJ9p68jc=
 github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5/go.mod h1:mqguatcCYOnog4qHkfZC3vaeVYT0m+X/Le7/cqj5Epo=
 github.com/darkuni/ladybug-arcade-recomp v0.0.0-20261214191413-8ed1ba15cee9 h1:eg3LxUQSPSXvHdpEcRxcxhd78/KbIq+73xoAG8S7ZEo=
@@ -22,6 +24,8 @@ github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424 h
 github.com/darkuni/scramble-arcade-recomp v1.0.1-0.20261211004424-2cd5d8b18424/go.mod h1:vYHWdFzQPA5CUgtrmuL0A+mt0cZuPas7NM4lQH8E+/k=
 github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214213701-b62c708b81d1 h1:28EJJcZ18tQ4K3sEkActSsp+67ICnaj3+iPvJCLbAr0=
 github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214213701-b62c708b81d1/go.mod h1:KAMsGvdz81kipSSGciFS4l6AEnrWBkHfZEWo67mX0q8=
+github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214214932-82df21c49caf h1:Zwt5Ae8Zpm3DwNxwWBIXG68DsnQM7I0Nh0oosVofioE=
+github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214214932-82df21c49caf/go.mod h1:KAMsGvdz81kipSSGciFS4l6AEnrWBkHfZEWo67mX0q8=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e h1:puTqujx0qVDC0Ooq4cRdzi6SuWjonCMUO67p/0sXb+k=
 github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e/go.mod h1:m8QUKB05Vi2/08JHRl++H+nbBunjSuNDcVDlGYNiuHA=
 github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9 h1:5bT8RgsN6p8YQHuFy1d0F81zpPBbtm+vDgdv9zeKGSE=
