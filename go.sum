@@ -2,6 +2,8 @@ github.com/darkuni/blackwidow-arcade-recomp v0.0.0-20261214200637-59a6f15c3dbe h
 github.com/darkuni/blackwidow-arcade-recomp v0.0.0-20261214200637-59a6f15c3dbe/go.mod h1:m9szplgrqlRyTAl6MARonZcaDT1OYmQzU3ZT5ErY32U=
 github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209 h1:B5N2lp/aU8eqp67uZ3MCKoLu+tsLvpnSti0vnYgOSHw=
 github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209/go.mod h1:BOZfv4TK44UWhfD74/P3vp0FquvrldQQEVrdPcVeMRs=
+github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea1200 h1:jLxLUXIb39xSG8dCBx807zdbQ8gSLFKUCFTKBQ05Tx0=
+github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea1200/go.mod h1:LZOF7yK1KhZ+gdXVkwnSXZ1l63maj01KSJMnXeN5TLM=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0 h1:co3qkC+iHC1/LbiZQOynDwpFB5/j5wSwF8J2CSYJ8tk=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0/go.mod h1:0qqGwNlpms294fZ2RLyEYeALKb5cZoYGSqkm4jZNbqk=
 github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5 h1:sX2zLTCciHHVr1nOl0BcGMBm+vqQ2vsfGjZbJ9p68jc=

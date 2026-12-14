@@ -16,6 +16,7 @@ require github.com/hajimehoshi/ebiten/v2 v2.8.8
 require (
 	github.com/darkuni/blackwidow-arcade-recomp v0.0.0-20261214200637-59a6f15c3dbe
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209
+	github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea1200
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0
 	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5
 	github.com/darkuni/ladybug-arcade-recomp v0.0.0-20261214191413-8ed1ba15cee9
