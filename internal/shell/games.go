@@ -9,6 +9,7 @@ import (
 	bwidow "github.com/darkuni/blackwidow-arcade-recomp/cabinet"
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
 	brubber "github.com/darkuni/burnin-rubber-arcade-recomp/cabinet"
+	gorf "github.com/darkuni/gorf-arcade-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
 	jackal "github.com/darkuni/jackal-arcade-recomp/cabinet"
 	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
@@ -145,6 +146,13 @@ var Games = []Entry{
 			return jackal.New(jackal.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
 		},
 		AchGame: jackal.AchievementGame, Achievements: func() []Achievement { return achDefs(jackal.Achievements()) }},
+	{Name: "GORF+", Year: "1981", Maker: "Midway", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Votrax speech, missions, Flag Ships",
+		ROMZip: "gorf.zip", Section: Raster,
+		New: func(roms []string, ctx *audio.Context, classic bool) (Machine, error) {
+			return gorf.New(gorf.Options{ROMPaths: roms, Audio: ctx, Embedded: true, Classic: classic})
+		},
+		AchGame: gorf.AchievementGame, Achievements: func() []Achievement { return achDefs(gorf.Achievements()) }},
 	{Name: "GYRUSS++", Year: "1983", Maker: "Konami", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "8-way joystick, 1 button", Display: "Raster, widescreen", Plus: "Roland drum samples, stats",
 		ROMZip: "gyruss.zip", HiGame: "gyruss", ROMAlt: []string{"gyrussce.zip", "gyrussb.zip", "venus.zip"}, Section: Raster,

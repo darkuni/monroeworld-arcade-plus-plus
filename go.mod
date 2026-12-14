@@ -17,6 +17,7 @@ require (
 	github.com/darkuni/blackwidow-arcade-recomp v0.0.0-20261214200637-59a6f15c3dbe
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209
 	github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214222151-6350a0a8d605
+	github.com/darkuni/gorf-arcade-recomp v0.0.0-20261214223327-b389e975bc85
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261214222153-6659434e2309
 	github.com/darkuni/jackal-arcade-recomp v0.0.0-20261214222213-bb220bddab92
 	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261214222156-1676be819473

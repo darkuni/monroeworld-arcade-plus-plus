@@ -6,6 +6,8 @@ github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea120
 github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214204537-cc4f7dea1200/go.mod h1:LZOF7yK1KhZ+gdXVkwnSXZ1l63maj01KSJMnXeN5TLM=
 github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214222151-6350a0a8d605 h1:5D7lH8OWuOYKN6YoRzmMRtjWTvaaUVbws0CqS1o7Q7E=
 github.com/darkuni/burnin-rubber-arcade-recomp v0.0.0-20261214222151-6350a0a8d605/go.mod h1:LZOF7yK1KhZ+gdXVkwnSXZ1l63maj01KSJMnXeN5TLM=
+github.com/darkuni/gorf-arcade-recomp v0.0.0-20261214223327-b389e975bc85 h1:xNqAM2wmsS6mSKUwID1nONsi+HxiqME8QvyQMLIjJf4=
+github.com/darkuni/gorf-arcade-recomp v0.0.0-20261214223327-b389e975bc85/go.mod h1:owE69/Z/0l3b2bfyJ2pEj5KX1TOpK+0m9MB3HNyGLDg=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0 h1:co3qkC+iHC1/LbiZQOynDwpFB5/j5wSwF8J2CSYJ8tk=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0/go.mod h1:0qqGwNlpms294fZ2RLyEYeALKb5cZoYGSqkm4jZNbqk=
 github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261214222153-6659434e2309 h1:dihjNPuxIlOzlx8aRmg8LE5UO88rpIZiBNmail0yApA=
