@@ -10,7 +10,7 @@ switch back to the original.
 | Time Pilot+ (Konami, 1982) | Star Trek (Sega, 1982) |
 | Burger Time+ (Data East, 1982) | Star Wars (Atari, 1983) |
 | Zoo Keeper+ (Taito, 1982) | Tac/Scan (Sega, 1982) |
-| Mr. Do!+ (Universal, 1982) | |
+| Mr. Do!+ (Universal, 1982) | Black Widow (Atari, 1982) |
 | Lady Bug+ (Universal, 1981) | |
 | Gyruss++ (Konami, 1983) | |
 | Phoenix+ (Amstar / Centuri, 1980) | |
@@ -24,7 +24,7 @@ No manufacturer data is included. Put your own MAME ROM zips in a `roms`
 folder next to the program: `timeplt.zip`, `btime.zip` and/or `btimem.zip`,
 `zookeep.zip`, `mrdo.zip`, `ladybug.zip`, `gyruss.zip`, `phoenix.zip`, `scramble.zip`,
 `pooyan.zip`, `kicker.zip` (or `shaolins.zip`), `startrek.zip`,
-`starwars.zip`, `tacscan.zip`.
+`starwars.zip`, `tacscan.zip`, `bwidow.zip`.
 Press F5 in the menu to rescan.
 
 ## Screenshots and videos
@@ -67,7 +67,7 @@ press Start to get back to the menu. Full screen is remembered, and applies to e
 game's own full-screen switch changes it too.
 In a game, Esc (or holding Select + Start) ends the game in progress and goes
 back to its title screen; on the title screen it asks "Return to menu?"
-(A / Enter yes, B / Esc no). Star Wars and Star Trek keep Esc for their
+(A / Enter yes, B / Esc no). The vector games keep Esc for their
 settings menu, which offers END GAME (back to the title screen) and EXIT TO
 ARCADE++. Each game's own controls are unchanged from its standalone release.
 
@@ -91,11 +91,11 @@ all of them, back to the factory table.
 ## Achievements
 
 Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Lady Bug+, Gyruss++, Phoenix+,
-Scramble+, Pooyan+, Kicker+ and Star Wars have achievement sets, listed beside the preview in the
+Scramble+, Pooyan+, Kicker+, Star Wars and Black Widow have achievement sets, listed beside the preview in the
 menu with what's earned and the points. Where RetroAchievements has a set for
 the arcade game (Time Pilot, BurgerTime, Mr. Do!, Gyruss, Phoenix, Pooyan,
 Star Wars), ours is that set: the same achievements, points and rules, built
-from the set's code notes. Scramble, Kicker, Zoo Keeper and Lady Bug have sets of
+from the set's code notes. Scramble, Kicker, Zoo Keeper, Lady Bug and Black Widow have sets of
 our own. Star Trek is next. A pop-up and chime mark each unlock.
 
 Progress is one file, shared by Arcade++ and the standalone builds, in

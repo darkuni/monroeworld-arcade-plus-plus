@@ -7,6 +7,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/audio"
 
 	burgertime "github.com/darkuni/burgertime-arcade-landscape-recomp/cabinet"
+	bwidow "github.com/darkuni/blackwidow-arcade-recomp/cabinet"
 	gyruss "github.com/darkuni/gryruss-plus-plus-port/cabinet"
 	kicker "github.com/darkuni/kicker-arcade-recomp/cabinet"
 	ladybug "github.com/darkuni/ladybug-arcade-recomp/cabinet"
@@ -153,6 +154,13 @@ var Games = []Entry{
 		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
 			return startrek.New(startrek.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
 		}},
+	{Name: "BLACK WIDOW", Year: "1982", Maker: "Atari", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "Twin 8-way joysticks", Display: "Color vector", Plus: "True-luminance vector look",
+		ROMZip: "bwidow.zip", Section: Vector,
+		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
+			return bwidow.New(bwidow.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
+		},
+		AchGame: bwidow.AchievementGame, Achievements: func() []Achievement { return achDefs(bwidow.Achievements()) }},
 	{Name: "TAC/SCAN", Year: "1982", Maker: "Sega", Genre: "Shooter", Players: "1-2 alternating",
 		Controls: "Spinner, 2 buttons", Display: "Color vector", Plus: "True-luminance vector look",
 		ROMZip: "tacscan.zip", HiGame: "tacscan", Section: Vector,

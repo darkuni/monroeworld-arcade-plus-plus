@@ -14,6 +14,7 @@ replace golang.org/x/text => github.com/golang/text v0.18.0
 require github.com/hajimehoshi/ebiten/v2 v2.8.8
 
 require (
+	github.com/darkuni/blackwidow-arcade-recomp v0.0.0-20261214200637-59a6f15c3dbe
 	github.com/darkuni/burgertime-arcade-landscape-recomp v1.4.1-0.20261211004416-00eab5fec209
 	github.com/darkuni/gryruss-plus-plus-port v1.2.1-0.20261211004420-1a7a43cbf0e0
 	github.com/darkuni/kicker-arcade-recomp v1.0.1-0.20261211004426-106a399119a5
