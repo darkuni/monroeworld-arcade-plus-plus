@@ -58,6 +58,8 @@ github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04 h1:l
 github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261214185623-a3d2b3f84c04/go.mod h1:N+xPJUuZzr3yMFXt0209YilDCEUFukbt62jVKwFcnAQ=
 github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215000004-9474ff4343ed h1:yRdznkiEf2E6V/8YmkSK6xw+0YBqtChF3QCqM6MsqEU=
 github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215000004-9474ff4343ed/go.mod h1:N+xPJUuZzr3yMFXt0209YilDCEUFukbt62jVKwFcnAQ=
+github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215001951-3adb2afdd765 h1:DgYN8qMqpUm73GhbsiVGNJnfIG8O9oR1sqVzrU1E8Rg=
+github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215001951-3adb2afdd765/go.mod h1:N+xPJUuZzr3yMFXt0209YilDCEUFukbt62jVKwFcnAQ=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261211004413-3d6fe9035ef6 h1:sSQVK5PDgdY9zfsdo1Gx+tG3BoCqq3Di5hAmcJhHJds=
 github.com/darkuni/time-pilot-arcade-landscape-recomp v1.2.1-0.20261211004413-3d6fe9035ef6/go.mod h1:2onU5eQZSQDZkhPPj+m2GyIutcK1f9ij0sYsQnaJ8Yk=
 github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261210014925-9c19e0546360 h1:BkPq9iWpuIoPej6iT6sbNmCHEEBpgGVgslDsSA8EiOs=

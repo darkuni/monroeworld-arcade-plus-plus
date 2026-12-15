@@ -30,7 +30,7 @@ require (
 	github.com/darkuni/sinistar-arcade-recomp v0.0.0-20261214222211-2ee734f42084
 	github.com/darkuni/star-trek-arcade-recomp v1.1.1-0.20261211004429-92af9d92527e
 	github.com/darkuni/starwars-arcade-recomp v1.2.1-0.20261211004431-eb19d5d14aa9
-	github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215000004-9474ff4343ed
+	github.com/darkuni/tacscan-arcade-recomp v0.0.0-20261215001951-3adb2afdd765
 	github.com/darkuni/zookeeper-arcade-landscape v1.0.1-0.20261214222217-38bc3c520019
 	github.com/gen2brain/mpeg v0.3.2-0.20240412154320-a2ac4fc8a46f
 )
