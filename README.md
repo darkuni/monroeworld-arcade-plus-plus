@@ -9,7 +9,7 @@ switch back to the original.
 | --- | --- |
 | Time Pilot+ (Konami, 1982) | Star Trek (Sega, 1982) |
 | Burger Time+ (Data East, 1982) | Star Wars (Atari, 1983) |
-| Zoo Keeper+ (Taito, 1982) | Tac/Scan (Sega, 1982) |
+| Zoo Keeper+ (Taito, 1982) | Tac/Scan+ (Sega, 1982) |
 | Mr. Do!+ (Universal, 1982) | Black Widow (Atari, 1982) |
 | Lady Bug+ (Universal, 1981) | |
 | Burnin' Rubber+ (Data East, 1982) | |
