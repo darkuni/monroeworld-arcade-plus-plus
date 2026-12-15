@@ -201,12 +201,13 @@ var Games = []Entry{
 			return bwidow.New(bwidow.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
 		},
 		AchGame: bwidow.AchievementGame, Achievements: func() []Achievement { return achDefs(bwidow.Achievements()) }},
-	{Name: "TAC/SCAN", Year: "1982", Maker: "Sega", Genre: "Shooter", Players: "1-2 alternating",
-		Controls: "Spinner, 2 buttons", Display: "Color vector", Plus: "True-luminance vector look",
+	{Name: "TAC/SCAN+", Year: "1982", Maker: "Sega", Genre: "Shooter", Players: "1-2 alternating",
+		Controls: "Spinner, 2 buttons", Display: "Color vector", Plus: "Vector look, stats panels beside the tube",
 		ROMZip: "tacscan.zip", HiGame: "tacscan", Section: Vector,
 		New: func(roms []string, ctx *audio.Context, _ bool) (Machine, error) {
 			return tacscan.New(tacscan.Options{ROMPath: roms[0], Audio: ctx, Embedded: true})
-		}},
+		},
+		AchGame: tacscan.AchievementGame, Achievements: func() []Achievement { return achDefs(tacscan.Achievements()) }},
 	{Name: "STAR WARS", Year: "1983", Maker: "Atari", Genre: "Rail shooter", Players: "1",
 		Controls: "Flight yoke", Display: "Color vector", Plus: "True-luminance vector look",
 		ROMZip: "starwars.zip", Section: Vector,

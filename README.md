@@ -95,12 +95,12 @@ all of them, back to the factory table.
 
 ## Achievements
 
-Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Lady Bug+, Burnin' Rubber+, Satan's Hollow+, Sinistar+, Jackal+, Gorf+, Gyruss++, Phoenix+,
+Time Pilot+, Burger Time+, Zoo Keeper+, Mr. Do!+, Lady Bug+, Burnin' Rubber+, Satan's Hollow+, Sinistar+, Jackal+, Gorf+, Tac/Scan+, Gyruss++, Phoenix+,
 Scramble+, Pooyan+, Kicker+, Star Wars and Black Widow have achievement sets, listed beside the preview in the
 menu with what's earned and the points. Where RetroAchievements has a set for
 the arcade game (Time Pilot, BurgerTime, Mr. Do!, Gyruss, Phoenix, Pooyan,
 Star Wars), ours is that set: the same achievements, points and rules, built
-from the set's code notes. Scramble, Kicker, Zoo Keeper, Lady Bug, Burnin' Rubber, Satan's Hollow, Sinistar, Jackal, Gorf and Black Widow
+from the set's code notes. Scramble, Kicker, Zoo Keeper, Lady Bug, Burnin' Rubber, Satan's Hollow, Sinistar, Jackal, Gorf, Tac/Scan and Black Widow
 have sets of our own. Star Trek is next. A pop-up and chime mark each unlock.
 
 Progress is one file, shared by Arcade++ and the standalone builds, in
